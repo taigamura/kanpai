@@ -1,0 +1,305 @@
+<title>ワイワイ！ Home Grid Mockups</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Mochiy+Pop+One&family=DotGothic16&family=Reggae+One&family=RocknRoll+One&family=Potta+One&family=Murecho:wght@400;800;900&family=Zen+Antique+Soft&family=Shippori+Mincho+B1:wght@500;800&family=Yomogi&family=M+PLUS+Rounded+1c:wght@500;800&family=Hachi+Maru+Pop&family=Darumadrop+One&family=Zen+Maru+Gothic:wght@500;900&family=Train+One&family=Stick&family=Rampart+One&family=Kiwi+Maru:wght@500&family=Zen+Antique&family=Yusei+Magic&family=Kaisei+Decol:wght@700&family=Klee+One:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--page:#f3f0ea;--ink:#1d1d24;--muted:#6b6a72}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#16161b;--ink:#ecebf0;--muted:#9c9ba6}}
+:root[data-theme="dark"]{--page:#16161b;--ink:#ecebf0;--muted:#9c9ba6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;padding-block:32px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.page{max-width:1400px;margin:0 auto 28px}
+header.page h1{font-family:"Dela Gothic One";font-size:28px;letter-spacing:.02em}
+header.page p{color:var(--muted);margin-top:6px;font-size:14px;line-height:1.6}
+.gallery{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:36px 24px;justify-items:center}
+figure{display:flex;flex-direction:column;align-items:center;gap:10px}
+figcaption{text-align:center;font-size:13px;line-height:1.5}
+figcaption b{font-size:15px;display:block}
+figcaption span{color:var(--muted)}
+.phone{width:300px;height:640px;border-radius:44px;background:#0b0b0e;padding:10px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.scr{position:relative;width:100%;height:100%;border-radius:35px;overflow:hidden;display:flex;flex-direction:column}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:44px 14px 14px}
+.scroll::-webkit-scrollbar{display:none}
+.notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:92px;height:26px;border-radius:14px;background:#000;z-index:5}
+.ad{height:44px;flex:none;display:flex;align-items:center;justify-content:center;font:600 10px/1 system-ui;letter-spacing:.12em;background:rgba(0,0,0,.08);color:rgba(0,0,0,.4);border-top:1px solid rgba(0,0,0,.08)}
+.hd{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+.logo{font-size:30px;line-height:1}
+.tag{font-size:10px;margin-top:5px;opacity:.75}
+.gear{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:15px;flex:none}
+.chip{display:inline-block;font-size:10px;padding:4px 9px;border-radius:99px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:52px;gap:8px;grid-auto-flow:dense}
+.t{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:9px 10px}
+.t .g{position:absolute;top:8px;left:10px;font-size:22px;line-height:1}
+.t .ti{font-size:13px;line-height:1.15}
+.t .su{font-size:9px;line-height:1.35;margin-top:3px;opacity:.8}
+.t .pl{position:absolute;top:9px;right:9px;font-size:8.5px;padding:2px 6px;border-radius:99px}
+.t.big .ti{font-size:19px}.t.big .g{font-size:34px}.t.big .su{font-size:10px}
+.t.sm .su{display:none}.t.sm .ti{font-size:11px}.t.sm .g{font-size:18px}
+</style>
+<style id="themes">
+/* 01 Riso Bento */
+#m1 .scr{background:#FFE3E8;color:#1B2A5E;font-family:"Zen Kaku Gothic New";font-weight:700}
+#m1 .logo{font-family:"Dela Gothic One";color:#2E5BD8;text-shadow:3px 3px 0 #FFD23F}
+#m1 .gear{background:#fff;border:2px solid #1B2A5E}
+#m1 .t{border:2px solid #1B2A5E;border-radius:14px;box-shadow:4px 4px 0 #FFD23F}
+#m1 .t:nth-child(4n+1){background:#2E5BD8;color:#fff}#m1 .t:nth-child(4n+2){background:#FFD23F}
+#m1 .t:nth-child(4n+3){background:#fff}#m1 .t:nth-child(4n){background:#FF4F8B;color:#fff}
+#m1 .ti{font-family:"Dela Gothic One";font-weight:400}#m1 .pl{background:rgba(255,255,255,.85);color:#1B2A5E}
+#m1 .chip{background:#1B2A5E;color:#fff}
+/* 02 Pop Candy */
+#m2 .scr{background:#CFF5E7;color:#2B2140;font-family:"Mochiy Pop One"}
+#m2 .logo{color:#FF6FA9;-webkit-text-stroke:1.5px #2B2140}
+#m2 .gear{background:#fff}
+#m2 .t{border-radius:26px;align-items:center;text-align:center;justify-content:center;gap:2px}
+#m2 .t .g{position:static;font-size:30px;margin-bottom:4px}
+#m2 .t:nth-child(5n+1){background:#FFB3D1}#m2 .t:nth-child(5n+2){background:#FFE48A}#m2 .t:nth-child(5n+3){background:#B8D8FF}#m2 .t:nth-child(5n+4){background:#D6C4FF}#m2 .t:nth-child(5n){background:#fff}
+#m2 .su{font-family:"Zen Maru Gothic";font-weight:500}#m2 .pl{background:#2B2140;color:#fff}
+#m2 .chip{background:#fff}
+/* 03 Neon Arcade */
+#m3 .scr{background:#07060F;color:#E9E6FF;font-family:"DotGothic16"}
+#m3 .logo{color:#39FF14;text-shadow:0 0 8px #39FF14,0 0 18px #39FF14}
+#m3 .gear{border:1px solid #FF2BD6;color:#FF2BD6}
+#m3 .t{border:2px solid currentColor;border-radius:6px;background:rgba(255,255,255,.03)}
+#m3 .t:nth-child(3n+1){color:#00E5FF;box-shadow:0 0 10px #00E5FF66,inset 0 0 10px #00E5FF33}
+#m3 .t:nth-child(3n+2){color:#FF2BD6;box-shadow:0 0 10px #FF2BD666,inset 0 0 10px #FF2BD633}
+#m3 .t:nth-child(3n){color:#FFE600;box-shadow:0 0 10px #FFE60066,inset 0 0 10px #FFE60033}
+#m3 .pl{border:1px solid currentColor}#m3 .chip{border:1px solid #39FF14;color:#39FF14}
+#m3 .ad{background:#111;color:#555}
+/* 04 Brutalist Poster */
+#m4 .scr{background:#F4F1E8;color:#000;font-family:"Reggae One"}
+#m4 .logo{font-size:38px;background:#000;color:#F4F1E8;padding:4px 8px}
+#m4 .gear{background:#E8261C;color:#fff;border-radius:0}
+#m4 .grid{gap:0;border:3px solid #000}
+#m4 .t{border:1.5px solid #000;background:#F4F1E8}
+#m4 .t:nth-child(1){background:#E8261C;color:#fff}#m4 .t:nth-child(4){background:#1747D1;color:#fff}#m4 .t:nth-child(6){background:#FFD400}
+#m4 .su{font-family:"Zen Kaku Gothic New";font-weight:700}#m4 .pl{background:#000;color:#fff;border-radius:0}
+#m4 .chip{background:#000;color:#fff;border-radius:0}
+/* 05 Manga Panels */
+#m5 .scr{background:#fff;color:#111;font-family:"RocknRoll One"}
+#m5 .logo{font-style:italic;transform:skewX(-8deg);-webkit-text-stroke:1px #111;color:#fff;text-shadow:3px 3px 0 #111}
+#m5 .gear{border:2px solid #111}
+#m5 .grid{gap:5px}
+#m5 .t{border:3px solid #111;background:#fff radial-gradient(#0002 1.2px,transparent 1.4px) 0 0/6px 6px}
+#m5 .t:nth-child(1){background:#111 radial-gradient(#fff3 1.2px,transparent 1.4px) 0 0/6px 6px;color:#fff;clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}
+#m5 .t:nth-child(2){clip-path:polygon(0 6%,100% 0,100% 100%,0 100%)}
+#m5 .t:nth-child(5){clip-path:polygon(0 0,100% 0,94% 100%,0 100%)}
+#m5 .ti{background:#fff;color:#111;align-self:flex-start;padding:1px 5px;border:2px solid #111;border-radius:10px}
+#m5 .pl{background:#111;color:#fff}#m5 .chip{border:2px solid #111}
+/* 06 Sticker Board */
+#m6 .scr{background:#C9A57A radial-gradient(#0000000f 1px,transparent 1.5px) 0 0/5px 5px;color:#2a1d10;font-family:"Potta One"}
+#m6 .logo{color:#fff;-webkit-text-stroke:2px #2a1d10;text-shadow:3px 3px 0 #2a1d10}
+#m6 .gear{background:#fff;box-shadow:2px 2px 0 #0003}
+#m6 .grid{gap:12px}
+#m6 .t{border:4px solid #fff;border-radius:16px;box-shadow:3px 5px 8px #0004}
+#m6 .t:nth-child(odd){transform:rotate(-2.5deg)}#m6 .t:nth-child(even){transform:rotate(2deg)}
+#m6 .t:nth-child(4n+1){background:#FF7A59}#m6 .t:nth-child(4n+2){background:#7AD3C4}#m6 .t:nth-child(4n+3){background:#FFD23F}#m6 .t:nth-child(4n){background:#A68BFF}
+#m6 .su{font-family:"Zen Maru Gothic";font-weight:900}#m6 .pl{background:#fff}
+#m6 .chip{background:#fff}
+/* 07 Swiss */
+#m7 .scr{background:#F7F6F2;color:#111;font-family:"Murecho";font-weight:800}
+#m7 .logo{font-weight:900;font-size:34px;letter-spacing:-.04em}
+#m7 .logo::after{content:"";display:block;height:4px;width:36px;background:#E63312;margin-top:6px}
+#m7 .gear{border:1.5px solid #111}
+#m7 .grid{gap:0;border-top:1.5px solid #111}
+#m7 .t{border-bottom:1.5px solid #111;padding:10px 8px 9px 0}
+#m7 .t:nth-child(odd){border-right:1.5px solid #111;padding-left:0}#m7 .t:nth-child(even){padding-left:10px}
+#m7 .t .g{left:auto;right:8px;top:auto;bottom:10px;font-size:12px;opacity:.35}
+#m7 .t .num{position:absolute;top:8px;font-size:22px;font-weight:900;color:#E63312}
+#m7 .su{font-weight:400}#m7 .pl{display:none}
+#m7 .chip{border:1.5px solid #111;border-radius:0}
+/* 08 Retro Showa */
+#m8 .scr{background:#F5E9D0;color:#3B2A1A;font-family:"Kaisei Decol";font-weight:700}
+#m8 .logo{color:#D9542B;text-shadow:2px 2px 0 #2F7F7A}
+#m8 .gear{background:#2F7F7A;color:#F5E9D0}
+#m8 .t{border-radius:12px;border:2px solid #3B2A1A;outline:2px solid currentColor;outline-offset:-6px}
+#m8 .t:nth-child(3n+1){background:#D9542B;color:#F5E9D0}#m8 .t:nth-child(3n+2){background:#2F7F7A;color:#F5E9D0}#m8 .t:nth-child(3n){background:#E8B53A;color:#3B2A1A}
+#m8 .t .g{left:14px;top:13px}#m8 .ti{margin:0 4px}#m8 .su{margin:3px 4px 2px}
+#m8 .pl{background:#F5E9D0;color:#3B2A1A;top:13px;right:13px}#m8 .chip{background:#3B2A1A;color:#F5E9D0}
+/* 09 Washi Mincho */
+#m9 .scr{background:#FBF7EE;color:#1F1A17;font-family:"Shippori Mincho B1";font-weight:800}
+#m9 .logo{font-size:28px;letter-spacing:.1em}
+#m9 .gear{border:1px solid #1F1A17}
+#m9 .grid{gap:10px}
+#m9 .t{background:#fff;border:1px solid #d9d0bf;flex-direction:row-reverse;justify-content:space-between;align-items:stretch;padding:10px}
+#m9 .ti{writing-mode:vertical-rl;font-size:15px;letter-spacing:.08em}
+#m9 .su{writing-mode:vertical-rl;font-size:9px;font-weight:500;opacity:.6;margin:0 6px 0 0}
+#m9 .t .g{position:static;align-self:flex-end;width:30px;height:30px;border-radius:5px;background:#C8382A;color:#fff;display:grid;place-items:center;font-size:13px;margin-right:auto}
+#m9 .pl{left:10px;right:auto;color:#C8382A;border:1px solid #C8382A}
+#m9 .chip{border:1px solid #C8382A;color:#C8382A}
+/* 10 Chalkboard */
+#m10 .scr{background:#23402F radial-gradient(ellipse at 30% 20%,#ffffff12,transparent 60%);color:#F2F0E6;font-family:"Yomogi"}
+#m10 .logo{font-size:34px;color:#fff}
+#m10 .gear{border:2px dashed #F2F0E6}
+#m10 .t{border:2px dashed #F2F0E6aa;border-radius:10px 14px 9px 16px}
+#m10 .t:nth-child(4n+1) .ti{color:#FFE27A}#m10 .t:nth-child(4n+2) .ti{color:#FFA8C5}#m10 .t:nth-child(4n+3) .ti{color:#9EE3FF}
+#m10 .ti{font-size:15px}#m10 .pl{border:1px solid #F2F0E6aa}
+#m10 .chip{border:1px dashed #F2F0E6}#m10 .ad{background:#1a3123;color:#ffffff44}
+/* 11 Gradient Glass */
+#m11 .scr{background:linear-gradient(160deg,#5B2EFF,#C23BFF 50%,#FF6A88);color:#fff;font-family:"M PLUS Rounded 1c";font-weight:800}
+#m11 .logo{font-size:32px}
+#m11 .gear{background:#ffffff33;backdrop-filter:blur(8px)}
+#m11 .t{background:#ffffff26;border:1px solid #ffffff55;border-radius:20px;backdrop-filter:blur(10px)}
+#m11 .t:nth-child(1){background:linear-gradient(135deg,#ffffff55,#ffffff18)}
+#m11 .su{font-weight:500}#m11 .pl{background:#ffffff33}
+#m11 .chip{background:#ffffff33}#m11 .ad{background:#00000022;color:#ffffff66}
+/* 12 Notebook */
+#m12 .scr{background:#FFFDF6;background-image:linear-gradient(#cfe3f5 1px,transparent 1px),linear-gradient(90deg,#cfe3f5 1px,transparent 1px);background-size:14px 14px;color:#24324A;font-family:"Hachi Maru Pop"}
+#m12 .logo{background:linear-gradient(transparent 55%,#FFE45E 55%)}
+#m12 .gear{border:2px solid #24324A}
+#m12 .t{background:#fff;border:2px solid #24324A;border-radius:255px 15px 225px 15px/15px 225px 15px 255px}
+#m12 .ti{align-self:flex-start;background:linear-gradient(transparent 50%,var(--hl) 50%)}
+#m12 .t:nth-child(4n+1){--hl:#FFB4C8}#m12 .t:nth-child(4n+2){--hl:#A8E6CF}#m12 .t:nth-child(4n+3){--hl:#FFE45E}#m12 .t:nth-child(4n){--hl:#B9D2FF}
+#m12 .su{font-family:"Klee One"}#m12 .pl{border:1.5px solid #24324A}
+#m12 .chip{border:1.5px solid #24324A;background:#fff}
+/* 13 Blob */
+#m13 .scr{background:#FFD84D;color:#1E1A3B;font-family:"Darumadrop One"}
+#m13 .logo{font-size:38px;color:#1E1A3B}
+#m13 .gear{background:#1E1A3B;color:#FFD84D}
+#m13 .t{align-items:center;justify-content:center;text-align:center}
+#m13 .t .g{position:static;font-size:28px;margin-bottom:2px}
+#m13 .t:nth-child(4n+1){background:#FF5E7E;border-radius:60% 40% 55% 45%/50% 60% 40% 50%}
+#m13 .t:nth-child(4n+2){background:#4D7CFF;color:#fff;border-radius:40% 60% 45% 55%/60% 40% 60% 40%}
+#m13 .t:nth-child(4n+3){background:#fff;border-radius:50% 50% 40% 60%/45% 55% 45% 55%}
+#m13 .t:nth-child(4n){background:#2BC48A;border-radius:55% 45% 60% 40%/40% 60% 40% 60%}
+#m13 .ti{font-size:16px}#m13 .su{font-family:"Zen Maru Gothic";font-weight:900}#m13 .pl{display:none}
+#m13 .chip{background:#1E1A3B;color:#FFD84D}
+/* 14 iOS Icons */
+#m14 .scr{background:linear-gradient(#F2F3F7,#E6E8EF);color:#111;font-family:"Zen Maru Gothic";font-weight:900}
+#m14 .logo{font-size:28px}
+#m14 .gear{background:#fff;box-shadow:0 1px 3px #0002}
+#m14 .grid{row-gap:14px;grid-auto-rows:46px}
+#m14 .t.feat{background:linear-gradient(135deg,#FF7A45,#FF3D7F);color:#fff;border-radius:22px;box-shadow:0 8px 18px #FF3D7F44}
+#m14 .t.ic{padding:0;justify-content:flex-start;align-items:center;overflow:visible}
+#m14 .t.ic .g{position:static;width:56px;height:56px;border-radius:15px;display:grid;place-items:center;font-size:24px;color:#fff;box-shadow:0 3px 8px #0002}
+#m14 .t.ic .ti{font-size:9.5px;margin-top:6px;text-align:center;font-weight:500}
+#m14 .t.ic .su,#m14 .t.ic .pl{display:none}
+#m14 .t.ic:nth-child(2) .g{background:#34C759}#m14 .t.ic:nth-child(3) .g{background:#5856D6}#m14 .t.ic:nth-child(4) .g{background:#FF9500}#m14 .t.ic:nth-child(5) .g{background:#FF2D55}#m14 .t.ic:nth-child(6) .g{background:#007AFF}#m14 .t.ic:nth-child(7) .g{background:#AF52DE}#m14 .t.ic:nth-child(8) .g{background:#111}
+#m14 .feat .pl{background:#ffffff40}#m14 .chip{background:#fff}
+/* 15 Game Show */
+#m15 .scr{background:#8E0F1F radial-gradient(circle at 50% 0,#D4213A,transparent 70%);color:#FFE9A8;font-family:"Train One"}
+#m15 .logo{font-size:36px;color:#FFD34E;text-shadow:0 0 10px #FFB300}
+#m15 .gear{border:2px solid #FFD34E;color:#FFD34E}
+#m15 .t{background:#5B0612;border-radius:10px;border:3px dotted #FFD34E;box-shadow:inset 0 0 0 3px #5B0612,inset 0 0 0 5px #FFD34E55}
+#m15 .t:nth-child(1){background:#FFD34E;color:#8E0F1F;border-color:#fff}
+#m15 .su{font-family:"Zen Kaku Gothic New";font-weight:700}#m15 .pl{background:#FFD34E;color:#8E0F1F}
+#m15 .chip{background:#FFD34E;color:#8E0F1F}#m15 .ad{background:#5B0612;color:#ffffff44}
+/* 16 Tickets */
+#m16 .scr{background:#1F2A44;color:#1F2A44;font-family:"Stick"}
+#m16 .logo{color:#F7E7C6;font-size:34px}#m16 .tag{color:#F7E7C6}
+#m16 .gear{background:#F7E7C6}
+#m16 .t{background:#F7E7C6;border-radius:6px;-webkit-mask:radial-gradient(circle 7px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+#m16 .t::after{content:"";position:absolute;left:10px;right:10px;top:46%;border-top:1.5px dashed #1F2A4455}
+#m16 .t:nth-child(3n+1){background:#F7E7C6}#m16 .t:nth-child(3n+2){background:#F5B5A0}#m16 .t:nth-child(3n){background:#A9D8C8}
+#m16 .su{font-family:"Zen Kaku Gothic New";font-weight:700}#m16 .pl{border:1px solid #1F2A44}
+#m16 .chip{background:#F7E7C6}#m16 .ad{background:#18213a;color:#ffffff44}
+/* 17 Big Type Duotone */
+#m17 .scr{background:#0E0E10;color:#fff;font-family:"Rampart One"}
+#m17 .logo{font-size:36px;color:#C6FF3D}
+#m17 .gear{border:2px solid #C6FF3D;color:#C6FF3D}
+#m17 .grid{gap:6px}
+#m17 .t{border-radius:4px}
+#m17 .t .g{display:none}
+#m17 .t .bg{position:absolute;right:-6px;bottom:-16px;font-size:84px;line-height:1;opacity:.28;font-family:"Rampart One"}
+#m17 .t:nth-child(4n+1){background:#C6FF3D;color:#0E0E10}#m17 .t:nth-child(4n+2){background:#FF4D2E}#m17 .t:nth-child(4n+3){background:#3D5AFE}#m17 .t:nth-child(4n){background:#F5F5F5;color:#0E0E10}
+#m17 .ti{font-size:15px;position:relative}#m17 .su{position:relative;font-family:"Zen Kaku Gothic New";font-weight:700}
+#m17 .pl{border:1px solid currentColor}#m17 .chip{background:#C6FF3D;color:#0E0E10}#m17 .ad{background:#1a1a1d;color:#555}
+/* 18 Pastel Masonry */
+#m18 .scr{background:#FFF4F7;color:#5A4860;font-family:"Kiwi Maru";font-weight:500}
+#m18 .logo{color:#F47FA4}
+#m18 .gear{background:#fff;box-shadow:0 2px 6px #F47FA433}
+#m18 .t{border-radius:18px;box-shadow:0 4px 12px #5A486014}
+#m18 .t:nth-child(6n+1){background:#FFD6E2}#m18 .t:nth-child(6n+2){background:#D8EEFF}#m18 .t:nth-child(6n+3){background:#E6F8D8}#m18 .t:nth-child(6n+4){background:#FFF0C7}#m18 .t:nth-child(6n+5){background:#EADBFF}#m18 .t:nth-child(6n){background:#fff}
+#m18 .t .g{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:16px}
+#m18 .pl{background:#ffffffaa}#m18 .chip{background:#fff;color:#F47FA4}
+/* 19 Card Deck */
+#m19 .scr{background:#141A33 radial-gradient(circle at 50% 30%,#26305c,transparent 70%);color:#E9D9A6;font-family:"Zen Antique"}
+#m19 .logo{font-size:30px;color:#E9D9A6;letter-spacing:.06em}
+#m19 .gear{border:1px solid #E9D9A6}
+#m19 .t{background:#1C2447;border:1px solid #C9A85A;border-radius:10px;box-shadow:inset 0 0 0 4px #1C2447,inset 0 0 0 5px #C9A85A66;align-items:center;text-align:center;justify-content:center}
+#m19 .t .g{position:static;font-size:26px;color:#C9A85A;margin-bottom:6px}
+#m19 .t:nth-child(1){background:#C9A85A;color:#141A33}#m19 .t:nth-child(1) .g{color:#141A33}
+#m19 .ti{letter-spacing:.06em}#m19 .su{font-family:"Shippori Mincho B1";font-weight:500}
+#m19 .pl{color:#C9A85A;border:1px solid #C9A85A66}#m19 .chip{border:1px solid #C9A85A;color:#C9A85A}
+#m19 .ad{background:#0e1226;color:#ffffff33}
+/* 20 Crayon Kraft */
+#m20 .scr{background:#D9B98C radial-gradient(#00000010 1px,transparent 1.5px) 0 0/4px 4px;color:#3A2A1C;font-family:"Yusei Magic"}
+#m20 .logo{font-size:34px;color:#fff;text-shadow:2px 2px 0 #E2533B,4px 4px 0 #3A2A1C}
+#m20 .gear{background:#F5EBDD}
+#m20 .t{background:#F5EBDD;border-radius:6px}
+#m20 .t::before{content:"";position:absolute;inset:5px;border:3px solid var(--c);border-radius:8px 14px 6px 12px;opacity:.85}
+#m20 .t:nth-child(5n+1){--c:#E2533B}#m20 .t:nth-child(5n+2){--c:#2F86C9}#m20 .t:nth-child(5n+3){--c:#3BA55C}#m20 .t:nth-child(5n+4){--c:#F2B227}#m20 .t:nth-child(5n){--c:#9157C4}
+#m20 .t .g{color:var(--c);left:14px;top:13px}#m20 .ti,#m20 .su{position:relative;margin-left:4px}
+#m20 .pl{background:var(--c);color:#fff;top:12px;right:12px}#m20 .chip{background:#F5EBDD}
+</style>
+<header class="page">
+  <h1>ワイワイ！ ホーム画面 20案</h1>
+  <p>Grid-layout home screens with a different Japanese font each. Same 8 games and ad banner as the live app. Each phone scrolls.</p>
+</header>
+<main class="gallery" id="gallery"></main>
+<script>
+const GAMES=[
+ {t:'意思疎通',s:'数字を言葉にして小さい順に並ぶ',g:'1→100',p:'3人〜',k:'意'},
+ {t:'英語禁止',s:'カタカナ語を日本語だけで説明',g:'ABC',p:'3人〜',k:'英'},
+ {t:'匿名アンケート',s:'「誰が一番◯◯？」をこっそり投票',g:'？',p:'3人〜',k:'匿'},
+ {t:'山手線ゲーム',s:'お題に沿って順番に答える',g:'山',p:'2人〜',k:'山'},
+ {t:'キングカード',s:'カードごとにルールが発動',g:'K',p:'2人〜',k:'K'},
+ {t:'ハイ&ロー',s:'次のカードは上か下か',g:'↑↓',p:'1人〜',k:'↕'},
+ {t:'ロシアンルーレット',s:'爆発するのは誰だ',g:'●',p:'2人〜',k:'爆'},
+ {t:'チンチロ',s:'サイコロ3つで勝負',g:'⚄',p:'1人〜',k:'賽'},
+];
+// spans: [cols of 6, rows]
+const L={
+ uni:Array(8).fill([3,3]),
+ bento:[[6,3],[3,4],[3,2],[3,2],[3,3],[3,2],[3,2],[3,3]],
+ hero:[[6,4],[3,3],[3,3],[3,3],[3,3],[3,3],[3,3],[6,2]],
+ three:[[4,3],[2,3],[2,2],[2,2],[2,2],[3,2],[3,2],[6,2]],
+ mason:[[3,4],[3,3],[3,3],[3,4],[3,3],[3,3],[3,4],[3,3]],
+ swiss:Array(8).fill([3,2]),
+ tall:Array(8).fill([3,4]),
+ icons:[[6,4],[2,2],[2,2],[2,2],[2,2],[2,2],[2,2],[2,2]],
+ duo:[[6,3],[3,3],[3,3],[6,2],[2,3],[2,3],[2,3],[6,2]],
+ strip:[[6,2],[6,2],[3,3],[3,3],[2,2],[2,2],[2,2],[6,2]],
+};
+const M=[
+ ['Riso Bento','Dela Gothic One + Zen Kaku Gothic New','bento','いまのブランドを踏襲。大小のタイルで主役ゲームを目立たせる'],
+ ['Pop Candy','Mochiy Pop One','uni','パステル2列、角丸大きめ。中央寄せでアイコンを大きく'],
+ ['Neon Arcade','DotGothic16','uni','黒地にネオン枠。ゲーセン感'],
+ ['Brutalist Poster','Reggae One','hero','黒い罫線で区切ったポスター風。原色3色だけ'],
+ ['Manga Panels','RocknRoll One','bento','コマ割り風。斜めのコマとトーン'],
+ ['Sticker Board','Potta One','uni','コルクボードに貼ったステッカー。少し傾き'],
+ ['Swiss Numbered','Murecho','swiss','番号付きの罫線グリッド。いちばんミニマル'],
+ ['Retro Showa','Kaisei Decol','three','昭和レトロの3色。二重枠'],
+ ['Washi Mincho','Shippori Mincho B1','tall','和紙と朱色のハンコ。タイトルは縦書き'],
+ ['Chalkboard','Yomogi','uni','黒板に手書きチョーク'],
+ ['Gradient Glass','M PLUS Rounded 1c','hero','グラデーション背景にすりガラスのタイル'],
+ ['Notebook','Hachi Maru Pop','mason','方眼ノートにマーカー。手描きの枠線'],
+ ['Blob Party','Darumadrop One','uni','ぷにぷにの不定形タイル'],
+ ['App Icons','Zen Maru Gothic','icons','iPhoneのホーム画面風。おすすめ1つ＋アイコン7つ'],
+ ['Game Show','Train One','hero','クイズ番組のネオン看板'],
+ ['Ticket Stubs','Stick','strip','チケットの半券。切り取り線つき'],
+ ['Big Type','Rampart One','duo','巨大な1文字を背景に敷く強いタイポ'],
+ ['Pastel Masonry','Kiwi Maru','mason','やさしいパステルの石積みレイアウト'],
+ ['Card Deck','Zen Antique','tall','紺と金のトランプ風カード'],
+ ['Crayon Kraft','Yusei Magic','three','クラフト紙にクレヨンの枠'],
+];
+const gal=document.getElementById('gallery');
+M.forEach(([name,font,lay,desc],i)=>{
+  const id='m'+(i+1), spans=L[lay];
+  const tiles=GAMES.map((g,j)=>{
+    const [c,r]=spans[j]; const big=c*r>=18, sm=c*r<=4;
+    const cls=['t',big?'big':'',sm?'sm':'',lay==='icons'?(j===0?'feat big':'ic'):''].join(' ');
+    return `<div class="${cls}" style="grid-column:span ${c};grid-row:span ${r}">
+      ${id==='m7'?`<span class="num">${String(j+1).padStart(2,'0')}</span>`:''}
+      ${id==='m17'?`<span class="bg">${g.k}</span>`:''}
+      <span class="g">${g.g}</span><span class="pl">${g.p}</span>
+      <span class="ti">${g.t}</span><span class="su">${g.s}</span></div>`;}).join('');
+  gal.insertAdjacentHTML('beforeend',`<figure id="${id}">
+   <div class="phone"><div class="scr"><div class="notch"></div><div class="scroll">
+    <div class="hd"><div><div class="logo">ワイワイ！</div><div class="tag">みんなで遊べるパーティーゲーム集</div></div><div class="gear">⚙</div></div>
+    <span class="chip">プレイヤー 4人 ・ 編集</span>
+    <div class="grid">${tiles}</div>
+   </div><div class="ad">AD BANNER</div></div></div>
+   <figcaption><b>#${String(i+1).padStart(2,'0')} ${name}</b><span>${font}</span><br>${desc}</figcaption></figure>`);
+});
+</script>
