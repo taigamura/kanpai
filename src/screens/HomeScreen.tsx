@@ -6,12 +6,104 @@ import { T, Button } from '@/components/ui';
 import { PressableScale, PopIn, enterItem } from '@/components/motion';
 import { Icon } from '@/components/Icon';
 import { Screen } from '@/components/Screen';
-import { GAMES, GameDef } from '@/data/games';
+import { Logo } from '@/components/Logo';
+import { GAMES, GameDef, GameId } from '@/data/games';
 import { useNav } from '@/navigation/Nav';
 import { useAppState } from '@/state/AppState';
 import { maybeShowInterstitial } from '@/ads/ads';
 import { GameRequestModal } from '@/games/GameRequestModal';
 import { copy, fmt } from '@/content/copy';
+
+type Ink = 'blue' | 'yellow' | 'white' | 'pink';
+type Cell = { id: GameId; units: number; ink: Ink };
+
+// Row unit for the bento grid. A tile of n units is n rows tall plus the gaps it spans.
+const UNIT = 54;
+const GAP = spacing.md;
+const tileHeight = (units: number) => units * UNIT + (units - 1) * GAP;
+
+// Original games lead (4.3(b) reframe order). Columns are 9 units each; the right one has one
+// more gap, so each column's last tile stretches (flexGrow) to keep the bottom edges flush.
+const HERO: Cell = { id: 'numberline', units: 3, ink: 'blue' };
+const COLUMNS: Cell[][] = [
+  [
+    { id: 'katakana', units: 4, ink: 'yellow' },
+    { id: 'kingscup', units: 3, ink: 'blue' },
+    { id: 'chinchiro', units: 2, ink: 'pink' },
+  ],
+  [
+    { id: 'anketo', units: 2, ink: 'white' },
+    { id: 'yamanote', units: 2, ink: 'pink' },
+    { id: 'roulette', units: 3, ink: 'yellow' },
+    { id: 'highlow', units: 2, ink: 'white' },
+  ],
+];
+
+const INKS: Record<Ink, { bg: string; fg: string; shadow: string }> = {
+  blue: { bg: colors.blue, fg: colors.cream, shadow: colors.yellow },
+  yellow: { bg: colors.yellow, fg: colors.text, shadow: colors.blue },
+  white: { bg: colors.card, fg: colors.text, shadow: colors.yellow },
+  pink: { bg: colors.primary, fg: colors.cream, shadow: colors.yellow },
+};
+
+function GameTile({
+  g,
+  units,
+  ink,
+  big,
+  grow,
+  onOpen,
+  onRules,
+}: {
+  g: GameDef;
+  units: number;
+  ink: Ink;
+  big?: boolean;
+  grow?: boolean;
+  onOpen: (g: GameDef) => void;
+  onRules: (g: GameDef) => void;
+}) {
+  const c = INKS[ink];
+  const showSub = big || units >= 3;
+  // Half-width tiles fit ~8 display glyphs at 17pt; shrink longer titles (ロシアンルーレット) to one line.
+  const titleSize = big ? 26 : g.title.length > 8 ? 15 : 17;
+  return (
+    <PressableScale
+      style={[
+        styles.bTile,
+        grow ? { minHeight: tileHeight(units), flexGrow: 1 } : { height: tileHeight(units) },
+        { backgroundColor: c.bg, shadowColor: c.shadow },
+      ]}
+      scaleTo={0.96}
+      onPress={() => onOpen(g)}
+    >
+      <Icon name={g.icon} size={big ? 36 : 28} color={c.fg} />
+      <PressableScale
+        style={styles.bRules}
+        scaleTo={0.8}
+        onPress={() => onRules(g)}
+        hitSlop={10}
+        accessibilityRole="button"
+        accessibilityLabel={fmt(copy.home.rulesA11y, { title: g.title })}
+      >
+        <Icon name="info" size={22} color={c.fg} />
+      </PressableScale>
+      <View style={styles.bText}>
+        <T display size={titleSize} numberOfLines={1} style={{ color: c.fg }}>
+          {g.title}
+        </T>
+        {showSub && (
+          <T bold size={font.small} numberOfLines={2} style={[styles.bSub, { color: c.fg }]}>
+            {g.subtitle}
+          </T>
+        )}
+      </View>
+    </PressableScale>
+  );
+}
+
+const byId = Object.fromEntries(GAMES.map((g) => [g.id, g])) as Record<GameId, GameDef>;
+const hero = byId[HERO.id];
 
 export function HomeScreen() {
   const nav = useNav();
@@ -51,9 +143,7 @@ export function HomeScreen() {
     <Screen edges={['top']}>
       <Animated.View entering={FadeIn.duration(500)} style={styles.header}>
         <View>
-          <T display size={font.title} style={styles.logo}>
-            {copy.brand.name}
-          </T>
+          <Logo size={38} />
           <T dim size={font.small} style={styles.headerSub}>
             {copy.brand.tagline}
           </T>
@@ -83,40 +173,39 @@ export function HomeScreen() {
           </PressableScale>
         </Animated.View>
 
-        {GAMES.map((g, i) => (
-          <Animated.View key={g.id} entering={enterItem(i + 1)} style={styles.tile}>
-            {/* Left: main tap target opens the game */}
-            <PressableScale style={styles.tileMain} onPress={() => openGame(g)}>
-              <Icon name={g.icon} size={34} color={colors.text} />
-              <View style={styles.tileText}>
-                <T size={font.heading} black>
-                  {g.title}
-                </T>
-                <T dim size={font.small} style={styles.tileSub}>
-                  {g.subtitle}
-                </T>
-              </View>
-            </PressableScale>
-            {/* Right: separate tap target shows the rules without launching the game */}
-            <PressableScale
-              style={styles.rulesBtn}
-              scaleTo={0.8}
-              onPress={() => setRulesFor(g)}
-              hitSlop={10}
-              accessibilityRole="button"
-              accessibilityLabel={fmt(copy.home.rulesA11y, { title: g.title })}
-            >
-              <Icon name="info" size={26} color={colors.accent} />
-            </PressableScale>
-            {g.status === 'stub' && (
-              <View style={styles.badge}>
-                <T size={11} bold style={{ color: colors.accent }}>
-                  {copy.home.inProgress}
-                </T>
-              </View>
-            )}
+        {/* Riso bento grid (2026-12-03, mockup #01 in design/mockups/home-grid-20.html):
+            one full-width hero tile, then two flex columns of uneven heights. */}
+        {hero && (
+          <Animated.View entering={enterItem(1)}>
+            <GameTile g={hero} units={HERO.units} ink={HERO.ink} big onOpen={openGame} onRules={setRulesFor} />
           </Animated.View>
-        ))}
+        )}
+        <View style={styles.bento}>
+          {COLUMNS.map((col, c) => (
+            <View key={c} style={styles.bentoCol}>
+              {col.map((cell, r) => {
+                const g = byId[cell.id];
+                if (!g) return null;
+                return (
+                  <Animated.View
+                    key={g.id}
+                    entering={enterItem(2 + r * 2 + c)}
+                    style={r === col.length - 1 ? styles.grow : undefined}
+                  >
+                    <GameTile
+                      g={g}
+                      units={cell.units}
+                      ink={cell.ink}
+                      grow={r === col.length - 1}
+                      onOpen={openGame}
+                      onRules={setRulesFor}
+                    />
+                  </Animated.View>
+                );
+              })}
+            </View>
+          ))}
+        </View>
 
         {/* Suggestion box: let players ask for more games. */}
         <Animated.View entering={enterItem(GAMES.length + 1)}>
@@ -184,41 +273,34 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     padding: spacing.lg,
   },
-  // Riso logotype: blue ink with a misregistered yellow offset (matches LoadingScreen).
-  logo: {
-    color: colors.blue,
-    textShadowColor: colors.yellow,
-    textShadowOffset: { width: 3, height: 2 },
-    textShadowRadius: 0,
-  },
-  headerSub: { marginTop: spacing.xs },
+  headerSub: { marginTop: spacing.sm },
   grid: { padding: spacing.md, gap: spacing.md },
-  tile: {
-    backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.line,
-    borderRadius: radius.lg,
-    paddingVertical: spacing.md,
-    paddingLeft: spacing.md,
-    paddingRight: spacing.sm,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    // misregistered riso offset: a hard yellow shadow, no blur
-    shadowColor: colors.yellow,
+  bento: { flexDirection: 'row', gap: GAP },
+  bentoCol: { flex: 1, gap: GAP },
+  grow: { flexGrow: 1 },
+  bTile: {
+    borderWidth: 2,
+    borderColor: colors.text,
+    borderRadius: radius.md,
+    padding: spacing.md + 2,
+    justifyContent: 'space-between',
+    overflow: 'visible',
+    // misregistered riso offset: hard shadow, no blur (color set per ink)
     shadowOpacity: 1,
     shadowRadius: 0,
-    shadowOffset: { width: 3, height: 3 },
+    shadowOffset: { width: 4, height: 4 },
   },
-  tileMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  tileText: { flex: 1 },
-  tileSub: { marginTop: 2, lineHeight: 17 },
-  rulesBtn: {
-    width: 40,
-    height: 40,
+  bRules: {
+    position: 'absolute',
+    top: 6,
+    right: 6,
+    width: 34,
+    height: 34,
     alignItems: 'center',
     justifyContent: 'center',
   },
+  bText: { gap: 3 },
+  bSub: { opacity: 0.85, lineHeight: 16 },
   playersTile: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -249,16 +331,6 @@ const styles = StyleSheet.create({
     borderRadius: radius.lg,
     paddingVertical: spacing.md,
     paddingHorizontal: spacing.md,
-  },
-  badge: {
-    position: 'absolute',
-    top: spacing.sm,
-    right: spacing.sm,
-    borderWidth: 1,
-    borderColor: colors.accentLine,
-    borderRadius: radius.pill,
-    paddingVertical: 2,
-    paddingHorizontal: 8,
   },
   backdrop: {
     flex: 1,

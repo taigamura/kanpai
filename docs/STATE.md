@@ -34,6 +34,22 @@ historical.
 - **IP note:** 英語禁止 / 意思疎通 are mechanically カタカナーシ / ito but renamed, with original
   word/theme lists. Never reference those names in UI or ASC metadata.
 
+## Post-launch releases + ASO (2026-11-06 → 11-18)
+- **1.0.2 (build 23, PR #21):** primary category Entertainment → **Games** (Board + Card), secondary
+  Entertainment; keyword refresh; **in-app review prompt** (`src/review/`, expo-store-review): fires on
+  leaving a game via 戻る after the 3rd session of 90s+, 60-day cooldown.
+- **1.0.3 (build 24, PR #22):** name/subtitle/keywords only (see TL;DR). Home-screen name still ワイワイ！.
+- **ASO method (2026-11-14):** demand = JP autocomplete (`MZSearchHints`, header
+  `X-Apple-Store-Front: 143462-9,29`); competition = median ratings of top 10 (iTunes Search API).
+  Winnable: 罰ゲーム, 大人数ゲーム, スマホ1台ゲーム, みんなで遊べるゲーム, 爆弾ゲーム, 価値観ゲーム. Exact term
+  in the app name ranks even 0-rating apps; Suito ranks long-tail via keyword-dense name/subtitle.
+  Baseline: ~0 organic downloads; パーティーゲーム not in top 187, パーティーゲーム集 #15, own name #28.
+- **Gotchas:** name/subtitle/keywords/category lock on a live version, so any change = new ASC version +
+  review + new build (build version must match). Mac: `npm ci` after dep changes, verify the pull landed
+  before building. Downloads: grant key `FM2QG63KF9` the Sales role (ASC → Users and Access →
+  Integrations) and get the vendor number.
+- **Open:** 意思疎通 / 匿名アンケート mode names collide with existing App Store apps; consider renaming.
+
 ## 4.3(b) reframe (2026-10-02)
 - **Current resubmission build (ワイワイ！): build 19** — commit `b1d417b` (PR #16), ipa
   `build-1790956573698.ipa`, EAS submission `97500465-e8db-44f4-9f94-505453853e83`, processed VALID and

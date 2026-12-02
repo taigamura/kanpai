@@ -3,9 +3,9 @@
 Uses the shared ASC API key (FM2QG63KF9, .p8 at ~/.appstoreconnect/keys/ on WSL). Import it from
 a one-off script:  `import sys; sys.path.insert(0, 'scripts'); from asc import call, APP, VERSION`.
 
-Known ids (version 1.0.3, created 2026-11-16; 1.0.2 is live, ja locale). ASC mints NEW ids for every version
+Known ids (version 1.0.4, created 2026-12-03; 1.0.3 is live, ja locale). ASC mints NEW ids for every version
 (and a new editable appInfo), so re-fetch them after creating the next version and update this file:
-  VERSION      appStoreVersion 1.0.3
+  VERSION      appStoreVersion 1.0.4
   APP_INFO     appInfo (name/subtitle live on its ja appInfoLocalization)
   (category: PATCH /v1/appInfos/{APP_INFO} relationships primaryCategory/primarySubcategoryOne/Two/secondaryCategory, ids like GAMES, GAMES_BOARD)
   INFO_LOC     ja appInfoLocalization  -> PATCH name, subtitle (locked while only a live version exists)
@@ -34,12 +34,12 @@ KEY = open(os.path.expanduser(f'~/.appstoreconnect/keys/AuthKey_{KEY_ID}.p8')).r
 B = 'https://api.appstoreconnect.apple.com'
 
 APP = '6805814337'
-VERSION = '769fe120-9223-40d3-a861-d08691b4e819'
-APP_INFO = '1fe25f26-fa5d-4973-8018-77cf4a977398'
-INFO_LOC = '02f70d6d-2ae7-4e9b-bd0f-25fa0e230bd5'
-VER_LOC = 'c5fc1947-f2a1-4fd0-936d-0d475ecdadaf'
-REVIEW = '9b6b0a37-76cb-41c3-8734-8cef17dc2290'
-SHOT_SET = '5c47dc8f-468b-48b1-8178-92f583cd7a1d'
+VERSION = 'dc022315-8340-4aa4-a8fe-2359327483bd'
+APP_INFO = '968f9363-e23f-4dd7-8f11-9aec3977c63e'
+INFO_LOC = '614e3aec-6a45-477e-acf6-bf6c976a8b79'
+VER_LOC = '3f204a3b-098c-45d7-9315-bd2902a2662c'
+REVIEW = '8197c363-3037-48f7-9f1f-ff933a35c848'
+SHOT_SET = '8f1eaafe-b3d4-4ef6-8977-4b9b24e30558'
 
 
 def tok():
