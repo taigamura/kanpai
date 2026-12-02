@@ -1,6 +1,6 @@
 # カンパイ！ — Current State (session handoff)
 
-_Last updated 2026-11-18 (1.0.3 live with keyword-bearing name/subtitle). Read this + `SPEC.md` + `docs/ROADMAP.md` to take over._
+_Last updated 2026-12-03 (1.0.4 build 25 uploaded: bento home + new logo)._
 
 **2026-10-02: v1.0 (build 16) was REJECTED under Guideline 4.3(b)** ("primarily a drinking game
 app… facilitates games that encourage users to drink"; reviewed on iPad Air 11″ M3 in iPhone-compat
@@ -17,12 +17,13 @@ historical.
   bundle, 8 games. **Hard rule: no drinking content anywhere** (code, copy, お題, store metadata,
   visuals), since v1.0 build 16 was rejected under Guideline 4.3(b) as a drinking-game app.
 - **Look:** risograph speech bubbles (pink paper, blue + yellow bubbles drifting slowly, navy ink).
-- **Status (2026-11-18): v1.0.3 build 24 LIVE** (reviewSubmission `9b3843a0`, PR #22; approved by 2026-11-18). 1.0.3 = store metadata only: name 「ワイワイ！罰ゲーム・大人数パーティーゲーム」,
-  subtitle 「スマホ1台で盛り上がる山手線ゲーム・爆弾ゲーム」, new keywords (from the 2026-11-14 ASO research in
-  `docs/store-listing.md`). Pre-change JP search: パーティーゲーム not in top 187, パーティーゲーム集 #15.
-  ASC API key lacks Sales/Analytics role (403), so downloads aren't scriptable yet.
-  **Next:** once live, re-run the search-rank check (罰ゲーム, 大人数ゲーム, スマホ1台ゲーム) → get 5–10 ratings →
-  consider renaming the 意思疎通 / 匿名アンケート modes (existing apps use those names) → 広告診断 fill → ¥300 purchase.
+- **Status (2026-12-03): v1.0.4 build 25 UPLOADED** (PR #23, commit `86bef48`, EAS submission `4122f374`); ASC
+  version 1.0.4 created (whatsNew set), build not yet attached/submitted for review. 1.0.4 = home redesign:
+  riso **bento grid** (hero 意思疎通 + two uneven columns; mockup #01 of `design/mockups/home-grid-20.html`) and a
+  Wikirace-style bouncing logo (`src/components/Logo.tsx`, home + boot). **v1.0.3 build 24 is live** (name
+  「ワイワイ！罰ゲーム・大人数パーティーゲーム」, ASO details below). ASC API key lacks Sales role (403).
+  **Next:** attach build 25 + submit 1.0.4 for review → retake store screenshots for the new home → search-rank
+  re-check (罰ゲーム, 大人数ゲーム, スマホ1台ゲーム) → 5–10 ratings → 意思疎通/匿名アンケート rename → 広告診断 fill → ¥300 purchase.
 - **Ads:** wiring OK; pre-launch NO_FILL seen in build 20 広告診断 panel. Recheck on the live build.
   `app-ads.txt` live at `taigamura.github.io/app-ads.txt` (repo `taigamura/taigamura.github.io`).
 - **Backend:** Supabase UGC-moderation migration is **applied and verified** (2026-10-03; restored 2026-10-21 after a pause):
@@ -122,7 +123,7 @@ Config in `.claude/ship.json`. Flow: commit → push → **build on the Mac over
 - **Submit (from WSL):** `npx eas-cli@21.8.0 submit -p ios --profile production --path <ipa> --non-interactive`
 - **Credentials already minted** (distribution cert reused, provisioning profile created). The one-time
   keychain-unlock first build is DONE — future builds run unattended.
-- **Newest build:** **24** (2026-11-16, v1.0.3, commit `78d9c90`, EAS submission `57eb223f`). Mac checkout: `npm ci` there after any dep change (local builds use the checkout's lockfile); a stray `fsevents` lockfile edit on the Mac is stashed, not a real change.
+- **Newest build:** **25** (2026-12-03, v1.0.4, commit `86bef48`, EAS submission `4122f374`). Queued behind a wikirace build via a Mac-side wait script (`/tmp/kanpai-queue.sh`: loop on `pgrep -f "node .*eas build"`, a pattern that can't match the script itself). Mac checkout: `npm ci` there after any dep change (local builds use the checkout's lockfile); a stray `fsevents` lockfile edit on the Mac is stashed, not a real change.
 - **Slow Mac / parallel builds:** if fastlane dies on `xcodebuild -showBuildSettings timed out`, rerun
   with `FASTLANE_XCODEBUILD_SETTINGS_TIMEOUT=120 FASTLANE_XCODEBUILD_SETTINGS_RETRIES=3` prepended
   (happens when another project is building on the Mac at the same time).
