@@ -1,6 +1,6 @@
 # カンパイ！ — Current State (session handoff)
 
-_Last updated 2026-12-03 (1.0.4 build 25 uploaded: bento home + new logo)._
+_Last updated 2026-12-03 (1.0.5 build 26 uploaded: motion pass + game fixes)._
 
 **2026-10-02: v1.0 (build 16) was REJECTED under Guideline 4.3(b)** ("primarily a drinking game
 app… facilitates games that encourage users to drink"; reviewed on iPad Air 11″ M3 in iPhone-compat
@@ -17,13 +17,16 @@ historical.
   bundle, 8 games. **Hard rule: no drinking content anywhere** (code, copy, お題, store metadata,
   visuals), since v1.0 build 16 was rejected under Guideline 4.3(b) as a drinking-game app.
 - **Look:** risograph speech bubbles (pink paper, blue + yellow bubbles drifting slowly, navy ink).
-- **Status (2026-12-03): v1.0.4 build 25 UPLOADED** (PR #23, commit `86bef48`, EAS submission `4122f374`); ASC
-  version 1.0.4 created (whatsNew set), build not yet attached/submitted for review. 1.0.4 = home redesign:
-  riso **bento grid** (hero 意思疎通 + two uneven columns; mockup #01 of `design/mockups/home-grid-20.html`) and a
-  Wikirace-style bouncing logo (`src/components/Logo.tsx`, home + boot). **v1.0.3 build 24 is live** (name
-  「ワイワイ！罰ゲーム・大人数パーティーゲーム」, ASO details below). ASC API key lacks Sales role (403).
-  **Next:** attach build 25 + submit 1.0.4 for review → retake store screenshots for the new home → search-rank
-  re-check (罰ゲーム, 大人数ゲーム, スマホ1台ゲーム) → 5–10 ratings → 意思疎通/匿名アンケート rename → 広告診断 fill → ¥300 purchase.
+- **Status (2026-12-03): v1.0.5 build 26 UPLOADED to TestFlight, NOT submitted** (PR #23 bento home + PR #24 motion
+  pass, commit `f8825dc`, EAS submission `9d342c24`). The ASC version created as 1.0.4 was never submitted and
+  was renamed 1.0.5 (whatsNew set); build 25 (1.0.4) is orphaned. 1.0.5 = bento home, L2 "pass the phone" logo
+  (`src/components/Logo.tsx`), animations A1–A10 (`design/mockups/motion-mockups.html`; shared reveal/handoff in
+  `src/components/reveal.tsx`), and game fixes (チンチロ 3-throw cap, アンケート select+confirm vote, 意思疎通 fair
+  tie-break, キングカード penalty list + 4th-K reveal, ハイ&ロー real deck). Web-verified only. **v1.0.3 build 24 is live.**
+  **Next:** test build 26 on iPhone (motion, haptics, Modal blast) → attach build 26 + submit 1.0.5 → retake store
+  screenshots → search-rank re-check → 5–10 ratings → 広告診断 fill → ¥300 purchase.
+  Web gotcha: Reanimated `entering` Keyframes left elements stuck at position:absolute when a sibling mounted;
+  use the shared-value `Stamp`/`Drop`/`DealIn` components in `motion.tsx` instead.
 - **Ads:** wiring OK; pre-launch NO_FILL seen in build 20 広告診断 panel. Recheck on the live build.
   `app-ads.txt` live at `taigamura.github.io/app-ads.txt` (repo `taigamura/taigamura.github.io`).
 - **Backend:** Supabase UGC-moderation migration is **applied and verified** (2026-10-03; restored 2026-10-21 after a pause):
@@ -123,7 +126,7 @@ Config in `.claude/ship.json`. Flow: commit → push → **build on the Mac over
 - **Submit (from WSL):** `npx eas-cli@21.8.0 submit -p ios --profile production --path <ipa> --non-interactive`
 - **Credentials already minted** (distribution cert reused, provisioning profile created). The one-time
   keychain-unlock first build is DONE — future builds run unattended.
-- **Newest build:** **25** (2026-12-03, v1.0.4, commit `86bef48`, EAS submission `4122f374`). Queued behind a wikirace build via a Mac-side wait script (`/tmp/kanpai-queue.sh`: loop on `pgrep -f "node .*eas build"`, a pattern that can't match the script itself). Mac checkout: `npm ci` there after any dep change (local builds use the checkout's lockfile); a stray `fsevents` lockfile edit on the Mac is stashed, not a real change.
+- **Newest build:** **26** (2026-12-03, v1.0.5, commit `f8825dc`, EAS submission `9d342c24`). Queued behind a wikirace build via a Mac-side wait script (`/tmp/kanpai-queue.sh`: loop on `pgrep -f "node .*eas build"`, a pattern that can't match the script itself). Mac checkout: `npm ci` there after any dep change (local builds use the checkout's lockfile); a stray `fsevents` lockfile edit on the Mac is stashed, not a real change.
 - **Slow Mac / parallel builds:** if fastlane dies on `xcodebuild -showBuildSettings timed out`, rerun
   with `FASTLANE_XCODEBUILD_SETTINGS_TIMEOUT=120 FASTLANE_XCODEBUILD_SETTINGS_RETRIES=3` prepended
   (happens when another project is building on the Mac at the same time).
