@@ -135,6 +135,8 @@ Config in `.claude/ship.json`. Flow: commit → push → **build on the Mac over
   `npx expo start --web --clear` before capturing.
 
 ## Critical gotchas — DO NOT LOSE
+0. **ITMS-90725 (warning, not a rejection):** build 25 (2026-12-03) was built with the iOS 26.2 SDK; from
+   **April 2027** uploads need the iOS 27 SDK (Xcode 27). Upgrade Xcode on the Mac before then (expect Expo/patch fallout).
 1. **Xcode 26.3 build fix (shipped):** expo-modules-jsi@57.0.5 annotates `RuntimeScheduler` constructors with
    `SWIFT_RETURNS_RETAINED`, which Xcode 26.3 rejects → compile fail. Fixed via **patch-package**:
    `patches/expo-modules-jsi+57.0.5.patch` + `postinstall`/`eas-build-post-install` = `patch-package`.
