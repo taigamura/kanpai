@@ -3,7 +3,7 @@ import { View, StyleSheet } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { GameFrame } from '@/components/GameFrame';
 import { T, Button, Pill, RuleCard } from '@/components/ui';
-import { enterItem, enterPop } from '@/components/motion';
+import { enterItem, Stamp } from '@/components/motion';
 import { spacing, font, colors } from '@/theme/theme';
 import { YAMANOTE_THEMES, YAMANOTE_HINTS } from '@/data/yamanoteThemes';
 import { useAppState } from '@/state/AppState';
@@ -60,11 +60,11 @@ export function YamanoteGame() {
             >
               {copy.yamanote.topicLabel}
             </T>
-            <Animated.View key={theme} entering={enterPop()}>
+            <Stamp key={theme} trigger={theme}>
               <T display size={font.title} style={{ textAlign: 'center' }}>
                 {theme}
               </T>
-            </Animated.View>
+            </Stamp>
 
             {/* ヒント: reveals a few example answers to un-stick the table. Built-in お題 only. */}
             {hints && hints.length > 0 && (
@@ -92,10 +92,10 @@ export function YamanoteGame() {
                 <Button title={copy.yamanote.nextTopic} kind="ghost" onPress={draw} />
               </View>
             ) : (
-              <>
+              <View style={{ gap: spacing.sm, width: '100%' }}>
                 <PenaltyReveal loserLabel={copy.yamanote.loserLabel} />
-                <Button title={copy.yamanote.nextTopic} kind="ghost" onPress={draw} />
-              </>
+                <Button title={copy.yamanote.nextTopic} kind="accent" onPress={draw} />
+              </View>
             )}
           </>
         )}

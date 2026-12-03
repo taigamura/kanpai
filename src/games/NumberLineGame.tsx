@@ -1,11 +1,19 @@
-import React, { useMemo, useState } from 'react';
-import { View, Pressable, StyleSheet } from 'react-native';
+import React, { useEffect, useMemo, useState } from 'react';
+import { View, StyleSheet } from 'react-native';
 import * as Haptics from 'expo-haptics';
-import Animated from 'react-native-reanimated';
+import Animated, {
+  useSharedValue,
+  useAnimatedStyle,
+  withDelay,
+  withTiming,
+  withSequence,
+  Easing,
+  LinearTransition,
+} from 'react-native-reanimated';
 import { GameFrame } from '@/components/GameFrame';
-import { Icon } from '@/components/Icon';
-import { T, Button, RuleCard, TitleText } from '@/components/ui';
-import { enterBoom, enterPop } from '@/components/motion';
+import { T, Button, RuleCard } from '@/components/ui';
+import { enterBoom, enterItem, Stamp, PressableScale } from '@/components/motion';
+import { HandoffCard, Delayed, Confetti, useLock } from '@/components/reveal';
 import { spacing, font, colors, radius } from '@/theme/theme';
 import { NUMBERLINE_THEMES } from '@/data/numberLineThemes';
 import { computeNumberLineOutcome } from './numberLineScore';
@@ -30,6 +38,92 @@ function dealNumbers(count: number): number[] {
     [pool[i], pool[j]] = [pool[j], pool[i]];
   }
   return pool.slice(0, count);
+}
+
+const FLIP0 = 500;
+const FLIP_STEP = 450;
+
+// 隠して次の人へ waits a beat so the 見る tap can't also skip past your own number.
+function HideButton({ onPress }: { onPress: () => void }) {
+  const locked = useLock(600);
+  return <Button title={copy.numberline.dealHide} kind="accent" icon="eye-off" disabled={locked} onPress={onPress} />;
+}
+
+function ResultRow({
+  i,
+  name,
+  number,
+  err,
+  actualPos,
+  lose,
+  flipAt,
+  shakeAt,
+}: {
+  i: number;
+  name: string;
+  number: number;
+  err: number;
+  actualPos: number;
+  lose: boolean;
+  flipAt: number;
+  shakeAt: number;
+}) {
+  const flip = useSharedValue(0);
+  const shake = useSharedValue(0);
+  const [hot, setHot] = useState(false);
+  useEffect(() => {
+    flip.value = withDelay(flipAt, withTiming(1, { duration: 380, easing: Easing.out(Easing.back(1.6)) }));
+    const t1 = setTimeout(() => void Haptics.selectionAsync(), flipAt + 200);
+    let t2: ReturnType<typeof setTimeout> | undefined;
+    if (lose) {
+      t2 = setTimeout(() => {
+        setHot(true);
+        void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+      }, shakeAt);
+      shake.value = withDelay(
+        shakeAt,
+        withSequence(
+          withTiming(-7, { duration: 60 }),
+          withTiming(7, { duration: 60 }),
+          withTiming(-5, { duration: 60 }),
+          withTiming(4, { duration: 60 }),
+          withTiming(0, { duration: 60 }),
+        ),
+      );
+    }
+    return () => {
+      clearTimeout(t1);
+      if (t2) clearTimeout(t2);
+    };
+  }, [flip, shake, flipAt, shakeAt, lose]);
+  const numStyle = useAnimatedStyle(() => ({
+    opacity: flip.value > 0.05 ? 1 : 0,
+    transform: [{ perspective: 400 }, { rotateX: `${(1 - flip.value) * 90}deg` }],
+  }));
+  const rowStyle = useAnimatedStyle(() => ({ transform: [{ translateX: shake.value }] }));
+  const fg = hot ? colors.cream : colors.text;
+  return (
+    <Animated.View entering={enterItem(i)}>
+    <Animated.View style={[styles.resultRow, hot && styles.resultRowLose, rowStyle]}>
+      <T dim size={font.small} style={hot ? { color: colors.cream } : undefined}>
+        {i + 1}
+      </T>
+      <T bold style={{ flex: 1, color: fg }} numberOfLines={1}>
+        {name}
+      </T>
+      <Animated.View style={numStyle}>
+        <T display size={font.heading} style={{ color: hot ? colors.cream : colors.accent }}>
+          {number}
+        </T>
+      </Animated.View>
+      <Animated.View style={[styles.errBox, numStyle]}>
+        <T bold size={11} style={{ color: hot ? colors.cream : err ? colors.danger : colors.success, textAlign: 'right' }}>
+          {err ? fmt(copy.numberline.errBadge, { n: err, pos: actualPos + 1 }) : copy.numberline.okBadge}
+        </T>
+      </Animated.View>
+    </Animated.View>
+    </Animated.View>
+  );
 }
 
 export function NumberLineGame() {
@@ -74,6 +168,7 @@ export function NumberLineGame() {
     () => computeNumberLineOutcome(roster, numbers, ordered),
     [roster, numbers, ordered],
   );
+  const flipsDone = FLIP0 + outcome.rows.length * FLIP_STEP + 300;
 
   return (
     <GameFrame title={copy.numberline.title}>
@@ -93,27 +188,30 @@ export function NumberLineGame() {
       )}
 
       {phase === 'deal' && (
-        <View style={styles.center}>
-          <Icon name="pass-phone" size={64} color={colors.accent} />
-          <TitleText>{fmt(copy.numberline.dealHandoffTo, { name: dealee })}</TitleText>
-          <T dim style={styles.help}>
-            {fmt(copy.numberline.dealHandoffNote, { name: dealee })}
+        <HandoffCard
+          hint={copy.numberline.handoffHint}
+          name={dealee}
+          suffix={copy.numberline.san}
+          button={copy.numberline.dealReveal}
+          onStart={() => setPhase('reveal')}
+        >
+          <T dim size={font.small} style={styles.help}>
+            {copy.numberline.dealSecret}
           </T>
-          <Button title={copy.numberline.dealReveal} kind="accent" icon="eye" onPress={() => setPhase('reveal')} />
-        </View>
+        </HandoffCard>
       )}
 
       {phase === 'reveal' && (
         <View style={styles.center}>
           <T dim size={font.small}>
-            {copy.numberline.yourNumber}
+            {fmt(copy.numberline.yourNumberName, { name: dealee })}
           </T>
-          <Animated.View entering={enterPop()}>
+          <Stamp delay={150}>
             <T display size={72} style={{ color: colors.accent }}>
               {numbers[dealee]}
             </T>
-          </Animated.View>
-          <Button title={copy.numberline.dealHide} kind="accent" icon="eye-off" onPress={afterReveal} />
+          </Stamp>
+          <HideButton onPress={afterReveal} />
         </View>
       )}
 
@@ -125,7 +223,7 @@ export function NumberLineGame() {
           <T display size={font.title} style={styles.q}>
             {theme.theme}
           </T>
-          <RuleCard>
+          <RuleCard label={copy.numberline.scaleTab}>
             <View style={{ gap: spacing.xs }}>
               <T style={{ textAlign: 'center' }}>{fmt(copy.numberline.scaleLow, { low: theme.low })}</T>
               <T style={{ textAlign: 'center' }}>{fmt(copy.numberline.scaleHigh, { high: theme.high })}</T>
@@ -145,12 +243,12 @@ export function NumberLineGame() {
           {/* Built order so far (small → large) */}
           <View style={styles.orderList}>
             {ordered.map((name, i) => (
-              <View key={name} style={styles.orderRow}>
+              <Animated.View key={name} entering={enterItem(0)} layout={LinearTransition} style={styles.orderRow}>
                 <T dim size={font.small}>
                   {i + 1}
                 </T>
                 <T bold>{name}</T>
-              </View>
+              </Animated.View>
             ))}
           </View>
 
@@ -161,9 +259,11 @@ export function NumberLineGame() {
               </T>
               <View style={styles.options}>
                 {remaining.map((name) => (
-                  <Pressable key={name} style={styles.option} onPress={() => place(name)}>
-                    <T bold>{name}</T>
-                  </Pressable>
+                  <Animated.View key={name} layout={LinearTransition}>
+                    <PressableScale scaleTo={0.97} style={styles.option} onPress={() => place(name)}>
+                      <T bold>{name}</T>
+                    </PressableScale>
+                  </Animated.View>
                 ))}
               </View>
             </>
@@ -185,38 +285,55 @@ export function NumberLineGame() {
           <T dim size={font.small} style={{ textAlign: 'center' }}>
             {theme.theme}
           </T>
-          {/* Reveal numbers in the group's guessed order; the true order is ascending by number. */}
+          {/* A10: rows in the group's guessed order; each number flips up one by one, then the
+              most-misplaced row(s) shake and the true order is shown, then the verdict. */}
           <View style={styles.board}>
-            {outcome.rows.map((r) => {
-              const isLoser = r.name === outcome.loser;
-              return (
-                <View key={r.name} style={[styles.resultRow, isLoser && styles.resultRowLose]}>
-                  <T dim size={font.small} style={isLoser && { color: colors.cream }}>
-                    {r.guessPos + 1}
-                  </T>
-                  <T bold style={{ flex: 1, color: isLoser ? colors.cream : colors.text }}>
-                    {r.name}
-                  </T>
-                  <T display size={font.heading} style={{ color: isLoser ? colors.cream : colors.accent }}>
-                    {r.number}
-                  </T>
-                </View>
-              );
-            })}
+            {outcome.rows.map((r, i) => (
+              <ResultRow
+                key={r.name}
+                i={i}
+                name={r.name}
+                number={r.number}
+                err={r.err}
+                actualPos={r.actualPos}
+                lose={outcome.losers.includes(r.name)}
+                flipAt={FLIP0 + i * FLIP_STEP}
+                shakeAt={flipsDone}
+              />
+            ))}
           </View>
 
-          {outcome.perfect ? (
-            <Animated.View entering={enterBoom()}>
-              <T display size={font.heading} style={{ color: colors.success, textAlign: 'center' }}>
-                {copy.numberline.perfect}
+          <Delayed ms={flipsDone + 500}>
+            <Animated.View entering={enterItem(0)} style={styles.truth}>
+              <T dim size={font.small} style={{ textAlign: 'center' }}>
+                {copy.numberline.actualPos}
+              </T>
+              <T bold style={{ textAlign: 'center', lineHeight: 24 }}>
+                {outcome.actual.map((n) => `${n}(${numbers[n]})`).join(' < ')}
               </T>
             </Animated.View>
-          ) : (
-            <PenaltyReveal loserLabel={fmt(copy.numberline.loserLabel, { name: outcome.loser ?? '' })} />
-          )}
+          </Delayed>
 
-          <Button title={copy.numberline.again} kind="accent" onPress={startRound} />
-          <Button title={copy.numberline.backToStart} kind="ghost" onPress={() => setPhase('config')} />
+          <Delayed ms={flipsDone + 1100}>
+            {outcome.perfect ? (
+              <Animated.View entering={enterBoom()} style={{ alignItems: 'center', gap: spacing.md }}>
+                <T display size={font.heading} style={{ color: colors.success, textAlign: 'center' }}>
+                  {copy.numberline.perfect}
+                </T>
+                <Confetti />
+              </Animated.View>
+            ) : (
+              <PenaltyReveal
+                losers={outcome.losers}
+                loserLabel={fmt(copy.numberline.loserLabel, { name: outcome.losers.join('・') })}
+              />
+            )}
+          </Delayed>
+
+          <Delayed ms={flipsDone + 1400}>
+            <Button title={copy.numberline.again} kind="accent" onPress={startRound} />
+            <Button title={copy.numberline.backToStart} kind="ghost" onPress={() => setPhase('config')} />
+          </Delayed>
         </View>
       )}
     </GameFrame>
@@ -224,10 +341,18 @@ export function NumberLineGame() {
 }
 
 const styles = StyleSheet.create({
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.md },
+  center: { flex: 1, alignItems: 'center', gap: spacing.md },
+  errBox: { width: 56, alignItems: 'flex-end' },
+  truth: {
+    alignSelf: 'stretch',
+    gap: 4,
+    backgroundColor: colors.bgElevated,
+    borderRadius: radius.sm,
+    padding: spacing.md,
+  },
   q: { textAlign: 'center' },
   help: { textAlign: 'center', lineHeight: 22 },
-  orderWrap: { flex: 1, gap: spacing.md, justifyContent: 'center' },
+  orderWrap: { flex: 1, gap: spacing.md },
   orderList: { gap: spacing.xs, width: '100%' },
   orderRow: {
     flexDirection: 'row',

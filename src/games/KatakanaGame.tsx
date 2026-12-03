@@ -1,11 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { View, Pressable, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import * as Haptics from 'expo-haptics';
-import Animated, { FadeIn } from 'react-native-reanimated';
+import Animated, { LinearTransition } from 'react-native-reanimated';
 import { GameFrame } from '@/components/GameFrame';
 import { Icon } from '@/components/Icon';
 import { T, Button, RuleCard, TitleText } from '@/components/ui';
-import { enterBoom } from '@/components/motion';
+import { enterBoom, Stamp, enterPop, enterItem, PressableScale } from '@/components/motion';
+import { HandoffCard, Delayed, useLock } from '@/components/reveal';
 import { spacing, font, colors, radius } from '@/theme/theme';
 import { KATAKANA_WORDS } from '@/data/katakanaWords';
 import { startTimer, switchTimerFast, stopTimer } from '@/audio/sound';
@@ -23,7 +24,17 @@ type Phase = 'config' | 'handoff' | 'describe' | 'guesser' | 'result' | 'win';
 const TARGET_OPTIONS = [3, 5, 7, 10];
 const TIME_OPTIONS = [10, 15, 30, 60];
 
-const pickWord = () => KATAKANA_WORDS[Math.floor(Math.random() * KATAKANA_WORDS.length)];
+// No repeats until most of the list has been used (the same word came up twice in a row).
+const recent: string[] = [];
+const pickWord = () => {
+  let w = KATAKANA_WORDS[Math.floor(Math.random() * KATAKANA_WORDS.length)];
+  for (let i = 0; i < 30 && recent.includes(w); i++) {
+    w = KATAKANA_WORDS[Math.floor(Math.random() * KATAKANA_WORDS.length)];
+  }
+  recent.push(w);
+  if (recent.length > Math.min(40, Math.floor(KATAKANA_WORDS.length * 0.6))) recent.shift();
+  return w;
+};
 
 export function KatakanaGame() {
   const { roster } = useAppState();
@@ -71,13 +82,17 @@ export function KatakanaGame() {
 
   // Time up → DON'T auto-lose. Stop the clock and go to the guesser screen so a buzzer-beater can
   // still be credited; that screen also has a 得点なし option for when nobody got it.
+  // Hold on 「残り 0 秒」 for a beat so the clock visibly hits zero before the screen changes.
   useEffect(() => {
     if (phase === 'describe' && remaining === 0) {
       clearTimer();
       stopTimer();
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
-      setTimedUp(true);
-      setPhase('guesser');
+      const id = setTimeout(() => {
+        setTimedUp(true);
+        setPhase('guesser');
+      }, 700);
+      return () => clearTimeout(id);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [remaining, phase]);
@@ -171,21 +186,19 @@ export function KatakanaGame() {
       )}
 
       {phase === 'handoff' && (
-        <View style={styles.center}>
-          <Icon name="pass-phone" size={64} color={colors.accent} />
-          <TitleText>{fmt(copy.katakana.handoffTo, { name: describer })}</TitleText>
-          <T dim style={styles.help}>
-            {fmt(copy.katakana.handoffNote, { name: describer })}
-          </T>
-          <T dim size={font.small}>
+        <HandoffCard
+          hint={copy.katakana.handoffHint}
+          name={describer}
+          suffix={copy.katakana.handoffSuffix}
+          button={copy.katakana.handoffConfirm}
+          onStart={beginTurn}
+        >
+          <T dim size={font.small} style={styles.help}>
+            {copy.katakana.handoffNoteShort}
+            {'\n'}
             {fmt(copy.katakana.toWin, { n: target })}
           </T>
-          <Button
-            title={fmt(copy.katakana.handoffConfirm, { name: describer })}
-            kind="accent"
-            onPress={beginTurn}
-          />
-        </View>
+        </HandoffCard>
       )}
 
       {phase === 'describe' && (
@@ -202,11 +215,11 @@ export function KatakanaGame() {
           <T dim size={font.small} style={{ textAlign: 'center' }}>
             {copy.katakana.wordLabel}
           </T>
-          <Animated.View entering={FadeIn.duration(200)}>
+          <Stamp delay={150}>
             <T display size={font.title} style={styles.word}>
               {word}
             </T>
-          </Animated.View>
+          </Stamp>
           <Button
             title={copy.katakana.correct}
             kind="accent"
@@ -220,27 +233,12 @@ export function KatakanaGame() {
       )}
 
       {phase === 'guesser' && (
-        <View style={styles.center}>
-          {timedUp && (
-            <T bold size={font.heading} style={{ color: colors.danger }}>
-              {copy.katakana.timeUp}
-            </T>
-          )}
-          <T size={font.heading} black style={styles.q}>
-            {timedUp ? copy.katakana.timeUpPrompt : copy.katakana.whoGuessed}
-          </T>
-          <T dim size={font.small}>
-            {word}
-          </T>
-          <View style={styles.options}>
-            {guessers.map((name) => (
-              <Pressable key={name} style={styles.option} onPress={() => endTurn(name)}>
-                <T bold>{name}</T>
-              </Pressable>
-            ))}
-          </View>
-          <Button title={copy.katakana.noPoint} kind="ghost" onPress={() => endTurn(null)} />
-        </View>
+        <GuesserPick
+          timedUp={timedUp}
+          word={word}
+          guessers={guessers}
+          onPick={endTurn}
+        />
       )}
 
       {phase === 'result' && (
@@ -250,11 +248,11 @@ export function KatakanaGame() {
               {copy.katakana.noPoint}
             </T>
           ) : (
-            <Animated.View entering={FadeIn.duration(250)}>
+            <Stamp>
               <T size={font.heading} black style={{ color: colors.accent, textAlign: 'center' }}>
                 {fmt(copy.katakana.awarded, { describer: lastResult.describer, guesser: lastResult.guesser })}
               </T>
-            </Animated.View>
+            </Stamp>
           )}
           <Scoreboard rows={sorted} target={target} />
           <Button title={copy.katakana.next} kind="accent" onPress={nextDescriber} />
@@ -264,7 +262,7 @@ export function KatakanaGame() {
       {phase === 'win' && (
         <View style={styles.center}>
           <Animated.View entering={enterBoom()}>
-            <Icon name="trophy" size={72} color={colors.accentBright} />
+            <Icon name="trophy" size={72} color={colors.yellow} />
           </Animated.View>
           <T dim size={font.small}>
             {copy.katakana.winnerTitle}
@@ -272,12 +270,55 @@ export function KatakanaGame() {
           <TitleText style={{ color: colors.accent }}>
             {fmt(copy.katakana.winnerLabel, { name: winners.join('・') })}
           </TitleText>
+          <Delayed ms={900}>
+            <PenaltyReveal losers={losers} loserLabel={fmt(copy.katakana.loserLabel, { names: losers.join('・') })} />
+          </Delayed>
           <Scoreboard rows={sorted} target={target} />
-          <PenaltyReveal loserLabel={fmt(copy.katakana.loserLabel, { names: losers.join('・') })} />
           <Button title={copy.katakana.again} kind="ghost" onPress={() => setPhase('config')} />
         </View>
       )}
     </GameFrame>
+  );
+}
+
+function GuesserPick({
+  timedUp,
+  word,
+  guessers,
+  onPick,
+}: {
+  timedUp: boolean;
+  word: string;
+  guessers: string[];
+  onPick: (g: string | null) => void;
+}) {
+  const locked = useLock(500);
+  return (
+    <View style={styles.center}>
+      {timedUp && (
+        <Stamp>
+          <T display size={font.title} style={{ color: colors.danger }}>
+            {copy.katakana.timeUp}
+          </T>
+        </Stamp>
+      )}
+      <T size={font.heading} black style={styles.q}>
+        {timedUp ? copy.katakana.timeUpPrompt : copy.katakana.whoGuessed}
+      </T>
+      <T dim size={font.small}>
+        {word}
+      </T>
+      <View style={styles.options}>
+        {guessers.map((name, i) => (
+          <Animated.View key={name} entering={enterItem(i)}>
+            <PressableScale scaleTo={0.97} style={styles.option} onPress={() => !locked && onPick(name)}>
+              <T bold>{name}</T>
+            </PressableScale>
+          </Animated.View>
+        ))}
+      </View>
+      <Button title={copy.katakana.noPoint} kind="ghost" onPress={() => !locked && onPick(null)} />
+    </View>
   );
 }
 
@@ -303,8 +344,9 @@ function Segmented({
         {options.map((opt) => {
           const on = opt === value;
           return (
-            <Pressable
+            <PressableScale
               key={opt}
+              scaleTo={0.92}
               onPress={() => onChange(opt)}
               style={[styles.seg, on && styles.segOn]}
             >
@@ -312,7 +354,7 @@ function Segmented({
                 {opt}
                 {suffix}
               </T>
-            </Pressable>
+            </PressableScale>
           );
         })}
       </View>
@@ -327,7 +369,7 @@ function Scoreboard({ rows, target }: { rows: { name: string; score: number }[];
         {copy.katakana.scoreTitle}（{fmt(copy.katakana.toWin, { n: target })}）
       </T>
       {rows.map((r) => (
-        <View key={r.name} style={styles.boardRow}>
+        <Animated.View key={r.name} layout={LinearTransition.springify().damping(16)} style={styles.boardRow}>
           <View style={styles.boardName}>
             {/* Fixed-width slot so the leader's star never indents their name past the others.
                 Every player tied for the lead gets the star (rows arrive sorted desc). */}
@@ -338,18 +380,20 @@ function Scoreboard({ rows, target }: { rows: { name: string; score: number }[];
             </View>
             <T>{r.name}</T>
           </View>
-          <T bold style={{ color: colors.accent }}>
-            {r.score}
-            {copy.katakana.pointSuffix}
-          </T>
-        </View>
+          <Animated.View key={r.score} entering={r.score ? enterPop() : undefined}>
+            <T bold style={{ color: colors.accent }}>
+              {r.score}
+              {copy.katakana.pointSuffix}
+            </T>
+          </Animated.View>
+        </Animated.View>
       ))}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.md },
+  center: { flex: 1, alignItems: 'center', gap: spacing.md },
   q: { textAlign: 'center' },
   help: { textAlign: 'center', lineHeight: 22 },
   word: { textAlign: 'center', paddingVertical: spacing.sm },

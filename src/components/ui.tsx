@@ -299,7 +299,10 @@ const styles = StyleSheet.create({
   pcardBack: {
     backgroundColor: colors.cardBack,
   },
+  // Full-width by default (2026-12-03): buttons used to size to their label, so widths changed
+  // between phases (山手線's draw vs next buttons). Pass a style to override.
   btn: {
+    alignSelf: 'stretch',
     borderRadius: radius.pill,
     paddingVertical: spacing.md,
     paddingHorizontal: spacing.lg,
