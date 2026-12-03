@@ -3,9 +3,9 @@
 Uses the shared ASC API key (FM2QG63KF9, .p8 at ~/.appstoreconnect/keys/ on WSL). Import it from
 a one-off script:  `import sys; sys.path.insert(0, 'scripts'); from asc import call, APP, VERSION`.
 
-Known ids (version 1.0.4, created 2026-12-03; 1.0.3 is live, ja locale). ASC mints NEW ids for every version
+Known ids (version 1.0.5, created 2026-12-03 as 1.0.4 and renamed; 1.0.3 is live, ja locale). ASC mints NEW ids for every version
 (and a new editable appInfo), so re-fetch them after creating the next version and update this file:
-  VERSION      appStoreVersion 1.0.4
+  VERSION      appStoreVersion 1.0.5
   APP_INFO     appInfo (name/subtitle live on its ja appInfoLocalization)
   (category: PATCH /v1/appInfos/{APP_INFO} relationships primaryCategory/primarySubcategoryOne/Two/secondaryCategory, ids like GAMES, GAMES_BOARD)
   INFO_LOC     ja appInfoLocalization  -> PATCH name, subtitle (locked while only a live version exists)
