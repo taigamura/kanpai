@@ -65,7 +65,12 @@
     "draw": "罰ゲームを引く",
     "empty": "みんなで罰ゲームを決めよう！オリジナルの罰ゲームは「設定」から追加できます。",
     "whoPrompt": "負けた人をタップ（負けた回数に記録）",
-    "lossSuffix": "回"
+    "lossSuffix": "回",
+    "tag": "罰ゲーム！",
+    "cardLabel": "今回の罰ゲーム",
+    "redraw": "引き直す",
+    "autoPrompt": "負けた{n}人を記録しました（タップで修正）",
+    "fixedEmpty": "キングの罰はまだありません。みんなで1つ決めよう！"
   },
   "players": {
     "homeTitle": "プレイヤー・負けた回数",
@@ -103,22 +108,29 @@
     "ticking": "回して！回して！",
     "boom": "ドカーン！",
     "loserLabel": "今スマホを持っている人！",
-    "again": "もう一回"
+    "again": "もう一回",
+    "cancel": "中止する"
   },
   "highlow": {
     "title": "ハイ&ロー",
-    "intro": "最初のカードより、次のカードは上か下か。\nはずれたら 罰ゲーム。",
+    "intro": "今のカードより、次のカードは上か下か。\nはずれたら罰ゲーム。同じ数字はセーフ。",
     "start": "スタート",
     "currentCard": "現在のカード",
     "high": "ハイ",
     "low": "ロー",
-    "safe": "セーフ！次の人へ",
-    "loserLabel": "はずれ！あなたの番",
-    "continue": "続ける"
+    "safe": "セーフ！",
+    "loserLabel": "はずれた人が罰ゲーム",
+    "continue": "次の人へ",
+    "push": "同じ数字！セーフ",
+    "miss": "はずれ！",
+    "nextCard": "次のカード",
+    "left": "山札 残り{n}枚",
+    "streak": "連続正解 {n}",
+    "nextRound": "次の人へ"
   },
   "chinchiro": {
     "title": "チンチロ",
-    "intro": "3つのサイコロを振って役を出そう。\n一番弱い役の人は 罰ゲーム。",
+    "intro": "3つのサイコロを振って役を出そう。目なしなら1人3回まで振れます。\n一番弱い役の人は罰ゲーム。",
     "playersLabel": "人数",
     "rosterLabel": "プレイヤー",
     "fromRoster": "プレイヤー：{names}",
@@ -132,7 +144,7 @@
     "rolling": "コロコロ…",
     "stop": "ストップ！",
     "seatResult": "{n}人目の結果",
-    "reroll": "振り直し",
+    "reroll": "もう一度振る",
     "seeResult": "結果を見る",
     "next": "次の人へ",
     "resultLabel": "結果",
@@ -143,7 +155,10 @@
     "roleShigoro": "シゴロ（4-5-6）",
     "roleHifumi": "ヒフミ（1-2-3）",
     "rolePoint": "{n}の目",
-    "roleMenashi": "目なし（ションベン）"
+    "roleMenashi": "目なし（ションベン）",
+    "handoffHint": "スマホを渡してください",
+    "san": "さん",
+    "triesLeft": "目なし。あと{n}回振れます"
   },
   "kingscup": {
     "title": "キングカード",
@@ -154,7 +169,7 @@
     "setupStart": "はじめる",
     "lastKingWarning": "最後のK 残り1枚！引いた人がキングの罰を全部やる",
     "fourthKingTitle": "最後のK！",
-    "fourthKingBody": "これまでのキングの罰を、あなたが全部やります！",
+    "fourthKingBody": "最後のKを引いた人が、キングの罰を全部やります！",
     "kingBody": "キングの罰を1つ考えて発表しよう。最後のKを引いた人が全部やる！",
     "drawPrompt": "カードを引いて、出た役のルールに従おう。",
     "remaining": "残り {n} 枚",
@@ -164,20 +179,62 @@
     "nextCard": "次のカード",
     "drawCard": "カードを引く",
     "rules": {
-      "1": { "name": "A・せーの", "rule": "「せーの」で全員が同じポーズ。遅れた人が 罰ゲーム" },
-      "2": { "name": "2・You", "rule": "誰か1人を指名。その人が 罰ゲーム" },
-      "3": { "name": "3・Me", "rule": "自分が 罰ゲーム" },
-      "4": { "name": "4・床", "rule": "最後に床を触った人が 罰ゲーム" },
-      "5": { "name": "5・男", "rule": "男性チームが 罰ゲーム" },
-      "6": { "name": "6・女", "rule": "女性チームが 罰ゲーム" },
-      "7": { "name": "7・天", "rule": "最後に手を上げた人が 罰ゲーム" },
-      "8": { "name": "8・相棒", "rule": "相棒を1人決める。以降その人と運命共同体" },
-      "9": { "name": "9・韻", "rule": "お題の言葉に韻を踏む。詰まったら 罰ゲーム" },
-      "10": { "name": "10・テーマ", "rule": "カテゴリを1つ決めて順番に。詰まったら負け" },
-      "11": { "name": "J・ルール", "rule": "好きなルールを1つ追加できる" },
-      "12": { "name": "Q・質問", "rule": "質問し合う。答えたら負け" },
-      "13": { "name": "K・キング", "rule": "キングの罰を1つ追加" }
-    }
+      "1": {
+        "name": "A・せーの",
+        "rule": "「せーの」で全員が同じポーズ。遅れた人が罰ゲーム"
+      },
+      "2": {
+        "name": "2・You",
+        "rule": "誰か1人を指名。その人が罰ゲーム"
+      },
+      "3": {
+        "name": "3・Me",
+        "rule": "自分が罰ゲーム"
+      },
+      "4": {
+        "name": "4・床",
+        "rule": "最後に床を触った人が罰ゲーム"
+      },
+      "5": {
+        "name": "5・左",
+        "rule": "左隣の人が罰ゲーム"
+      },
+      "6": {
+        "name": "6・右",
+        "rule": "右隣の人が罰ゲーム"
+      },
+      "7": {
+        "name": "7・天",
+        "rule": "最後に手を上げた人が罰ゲーム"
+      },
+      "8": {
+        "name": "8・相棒",
+        "rule": "相棒を1人決める。以降その人と運命共同体"
+      },
+      "9": {
+        "name": "9・韻",
+        "rule": "お題の言葉に韻を踏む。詰まったら罰ゲーム"
+      },
+      "10": {
+        "name": "10・テーマ",
+        "rule": "カテゴリを1つ決めて順番に。詰まったら負け"
+      },
+      "11": {
+        "name": "J・ルール",
+        "rule": "好きなルールを1つ追加できる"
+      },
+      "12": {
+        "name": "Q・質問",
+        "rule": "引いた人の質問に答えたら罰ゲーム。質問で返すのはOK"
+      },
+      "13": {
+        "name": "K・キング",
+        "rule": "キングの罰を1つ追加"
+      }
+    },
+    "penaltyPlaceholder": "キングの罰を入力（例：語尾に「にゃん」）",
+    "addPenalty": "キングの罰に追加",
+    "stackLabel": "たまったキングの罰（{n}）"
   },
   "anketo": {
     "title": "匿名アンケート",
@@ -190,11 +247,17 @@
     "handoffNote": "スマホを {name} さんに渡してください。\n準備ができたらタップ。",
     "handoffConfirm": "本人です・投票する",
     "ballotLabel": "{name} さんの投票（{i}/{total}）",
-    "ballotFoot": "こっそり選んでね。タップした瞬間に次の人へ。",
+    "ballotFoot": "選んで「投票する」を押すと次の人へ。",
     "resultLabel": "結果発表",
     "voteSuffix": "票",
     "loserLabel": "最多得票：{names} さん！",
-    "nextQuestion": "次の質問"
+    "nextQuestion": "次の質問",
+    "handoffHint": "スマホを渡してください",
+    "san": "さん",
+    "handoffNoteShort": "他の人に画面が見えないように。",
+    "voteFor": "{name} さんに投票する",
+    "pickFirst": "1人選んでください",
+    "topBadge": "最多得票！"
   },
   "katakana": {
     "title": "英語禁止",
@@ -211,20 +274,23 @@
     "wordLabel": "このお題を日本語だけで説明",
     "remaining": "残り {n} 秒",
     "timeUp": "時間切れ！",
-    "timeUpPrompt": "時間切れ！ギリギリ当てた人はいる？",
+    "timeUpPrompt": "ギリギリ当てた人はいる？",
     "correct": "正解！（誰が当てた？）",
     "pass": "パス・スキップ",
     "next": "次の出題者へ",
     "whoGuessed": "当てたのは誰？",
     "awarded": "{describer} さんと {guesser} さんに ＋1点！",
     "noPoint": "得点なし",
-    "scoreTitle": "とくてん",
+    "scoreTitle": "得点",
     "toWin": "目標 {n} 点",
     "winnerLabel": "{name} さんの勝ち！",
     "winnerTitle": "勝者",
-    "loserLabel": "最下位：{names} さんは 罰ゲーム！",
+    "loserLabel": "最下位：{names} さんは罰ゲーム！",
     "again": "もう一回",
-    "backToStart": "設定に戻る"
+    "backToStart": "設定に戻る",
+    "handoffHint": "スマホを渡してください",
+    "handoffSuffix": "さんが出題",
+    "handoffNoteShort": "他の人にお題が見えないように！"
   },
   "numberline": {
     "title": "意思疎通",
@@ -246,11 +312,18 @@
     "orderReveal": "答え合わせ",
     "resultTitle": "答え合わせ",
     "guessedPos": "並べた順",
-    "actualPos": "本当の順",
+    "actualPos": "本当の順番",
     "perfect": "ぴったり！全員成功！",
-    "loserLabel": "一番ズレた {name} さんは 罰ゲーム！",
+    "loserLabel": "一番ズレた {name} さんは罰ゲーム！",
     "again": "もう一回",
-    "backToStart": "設定に戻る"
+    "backToStart": "設定に戻る",
+    "handoffHint": "スマホを渡してください",
+    "san": "さん",
+    "dealSecret": "自分の数字は他の人に秘密！",
+    "yourNumberName": "{name} さんの数字",
+    "scaleTab": "スケール",
+    "errBadge": "{n}ズレ",
+    "okBadge": "正解"
   },
   "topics": {
     "title": "お題",

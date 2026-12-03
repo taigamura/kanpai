@@ -34,7 +34,7 @@ export function LoadingScreen({ showLogo = true }: { showLogo?: boolean }) {
       <ChatterGround />
       {showLogo && (
         <View style={styles.center} pointerEvents="none">
-          <Logo size={52} />
+          <Logo size={1.2} />
           <Animated.Text style={[styles.sub, subStyle]}>{copy.brand.tagline}</Animated.Text>
         </View>
       )}

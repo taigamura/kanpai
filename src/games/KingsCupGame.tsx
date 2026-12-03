@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
-import { View, StyleSheet } from 'react-native';
-import Animated, { ZoomIn, FadeInUp } from 'react-native-reanimated';
+import { View, StyleSheet, TextInput } from 'react-native';
+import Animated, { FadeInUp, LinearTransition } from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
 import { GameFrame } from '@/components/GameFrame';
 import { Icon } from '@/components/Icon';
 import { T, Button, PlayingCard, RuleCard } from '@/components/ui';
-import { FlipIn, Pulse } from '@/components/motion';
+import { DealIn, Pulse, Stamp, enterPop } from '@/components/motion';
+import { PenaltyReveal } from './PenaltyReveal';
+import { useLock } from '@/components/reveal';
 import { spacing, font, colors, radius } from '@/theme/theme';
 import { copy, fmt } from '@/content/copy';
 
@@ -13,6 +15,8 @@ import { copy, fmt } from '@/content/copy';
 // triggers a rule. THE KING'S STACK: Kが出るたび、引いた人が「キングの罰」を1つ考えて発表する。
 // 4枚目（最後）のKを引いた人が、たまったキングの罰を全部やる。
 // The K rule is the one thing to know up front, so the game opens with a one-page rule check.
+// 2026-12-03: each K's キングの罰 can be typed in and is kept as a list (the group no longer has
+// to remember them), and the 4th K ends in the shared 罰ゲーム reveal with that list as the card.
 
 // Rank → rule text lives in the central copy document (content/copy.json).
 const RULES = copy.kingscup.rules;
@@ -40,6 +44,9 @@ export function KingsCupGame() {
   const [deck, setDeck] = useState<number[]>(freshDeck);
   const [card, setCard] = useState<number | null>(null);
   const [kings, setKings] = useState(0);
+  const [stack, setStack] = useState<string[]>([]); // the キングの罰 announced so far
+  const [draft, setDraft] = useState('');
+  const [added, setAdded] = useState(false); // this K's 罰 already recorded
 
   const rank = card ? Math.floor(card / 10) : 0;
   const suit = card != null ? SUITS[card % 10] : '';
@@ -54,6 +61,17 @@ export function KingsCupGame() {
     setDeck(freshDeck());
     setKings(0);
     setCard(null);
+    setStack([]);
+    setDraft('');
+  };
+
+  const addPenalty = () => {
+    const t = draft.trim();
+    if (!t) return;
+    void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    setStack((p) => [...p, t]);
+    setDraft('');
+    setAdded(true);
   };
 
   const draw = () => {
@@ -67,7 +85,11 @@ export function KingsCupGame() {
     if (r === 13) {
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
       setKings((k) => k + 1);
+    } else {
+      void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     }
+    setAdded(false);
+    setDraft('');
     setDeck(next);
     setCard(c);
   };
@@ -109,49 +131,77 @@ export function KingsCupGame() {
           </Pulse>
         )}
 
-        <FlipIn trigger={card}>
+        <DealIn trigger={card}>
           {card ? (
             <PlayingCard label={`${RANK_LABEL[rank] ?? rank}${suit}`} red={suit === '♥' || suit === '♦'} size="lg" />
           ) : (
             <PlayingCard back size="lg" />
           )}
-        </FlipIn>
+        </DealIn>
 
-        <Animated.View key={card ?? 'empty'} entering={FadeInUp.duration(340)} style={styles.ruleBlock}>
-          {isFourthKing ? (
-            <>
-              <T size={font.title} display style={{ color: colors.accent, textAlign: 'center' }}>
+        {isFourthKing ? (
+          <View style={{ alignSelf: 'stretch' }}>
+            <Stamp delay={500} style={{ alignItems: 'center' }}>
+              <T size={font.title} display style={{ color: colors.danger, textAlign: 'center' }}>
                 {copy.kingscup.fourthKingTitle}
               </T>
-              <T size={font.heading} black style={{ textAlign: 'center' }}>
-                {copy.kingscup.fourthKingBody}
-              </T>
-              <Icon name="crown" size={48} color={colors.accent} />
-            </>
-          ) : isKing ? (
-            <>
-              <T size={font.heading} display style={{ color: colors.accent, textAlign: 'center' }}>
-                {rule?.name}
-              </T>
-              <T style={{ textAlign: 'center' }}>
-                {copy.kingscup.kingBody}
-              </T>
-            </>
-          ) : rule ? (
-            <>
-              <T size={font.heading} display style={{ color: colors.accent, textAlign: 'center' }}>
-                {rule.name}
-              </T>
+            </Stamp>
+            <PenaltyReveal
+              loserLabel={copy.kingscup.fourthKingBody}
+              fixed={stack}
+              fixedLabel={fmt(copy.kingscup.stackLabel, { n: stack.length })}
+            />
+          </View>
+        ) : (
+          <Animated.View key={`rule-${card ?? 'empty'}`} entering={FadeInUp.delay(380).duration(340)} style={styles.ruleBlock}>
+            {rule ? (
+              <>
+                <Stamp delay={420} style={styles.ruleChip}>
+                  <T size={font.heading} display style={{ color: colors.cream, textAlign: 'center' }}>
+                    {rule.name}
+                  </T>
+                </Stamp>
+                <T dim style={{ textAlign: 'center', lineHeight: 24 }}>
+                  {isKing ? copy.kingscup.kingBody : rule.rule}
+                </T>
+              </>
+            ) : (
               <T dim style={{ textAlign: 'center' }}>
-                {rule.rule}
+                {copy.kingscup.drawPrompt}
               </T>
-            </>
-          ) : (
-            <T dim style={{ textAlign: 'center' }}>
-              {copy.kingscup.drawPrompt}
+            )}
+            {isKing && !added && (
+              <View style={styles.addRow}>
+                <TextInput
+                  value={draft}
+                  onChangeText={setDraft}
+                  placeholder={copy.kingscup.penaltyPlaceholder}
+                  placeholderTextColor={colors.textDim}
+                  style={styles.input}
+                  maxLength={40}
+                  returnKeyType="done"
+                  onSubmitEditing={addPenalty}
+                />
+                <Button title={copy.kingscup.addPenalty} kind="primary" onPress={addPenalty} />
+              </View>
+            )}
+          </Animated.View>
+        )}
+
+        {stack.length > 0 && !isFourthKing && (
+          <Animated.View layout={LinearTransition} style={styles.stack}>
+            <T bold size={font.small} style={{ color: colors.primary }}>
+              {fmt(copy.kingscup.stackLabel, { n: stack.length })}
             </T>
-          )}
-        </Animated.View>
+            {stack.map((p, i) => (
+              <Animated.View key={i} entering={enterPop()}>
+                <T size={font.small} style={{ textAlign: 'center' }}>
+                  {i + 1}. {p}
+                </T>
+              </Animated.View>
+            ))}
+          </Animated.View>
+        )}
 
         <View style={styles.meta}>
           <T dim size={font.small}>
@@ -165,9 +215,9 @@ export function KingsCupGame() {
         {isFourthKing ? (
           <Button title={copy.kingscup.restart} kind="accent" onPress={restart} />
         ) : (
-          <Button
+          <DrawButton
+            key={`draw-${card ?? 'none'}`}
             title={deck.length === 0 ? copy.kingscup.reshuffle : card ? copy.kingscup.nextCard : copy.kingscup.drawCard}
-            kind="accent"
             onPress={draw}
           />
         )}
@@ -176,8 +226,48 @@ export function KingsCupGame() {
   );
 }
 
+// Locks for a moment after each draw so a double-tap can't skip a card nobody read.
+function DrawButton({ title, onPress }: { title: string; onPress: () => void }) {
+  const locked = useLock(700);
+  return <Button title={title} kind="accent" disabled={locked} style={{ opacity: locked ? 0.6 : 1 }} onPress={onPress} />;
+}
+
 const styles = StyleSheet.create({
-  play: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.md },
+  play: { flex: 1, alignItems: 'center', gap: spacing.md },
+  ruleChip: {
+    backgroundColor: colors.blue,
+    borderWidth: 2,
+    borderColor: colors.text,
+    borderRadius: radius.pill,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: 6,
+    shadowColor: colors.yellow,
+    shadowOpacity: 1,
+    shadowRadius: 0,
+    shadowOffset: { width: 3, height: 3 },
+  },
+  addRow: { alignSelf: 'stretch', gap: spacing.sm, marginTop: spacing.sm },
+  input: {
+    backgroundColor: colors.card,
+    borderWidth: 2,
+    borderColor: colors.text,
+    borderRadius: radius.sm,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.md,
+    fontSize: font.body,
+    color: colors.text,
+  },
+  stack: {
+    alignSelf: 'stretch',
+    alignItems: 'center',
+    gap: 4,
+    backgroundColor: colors.bgElevated,
+    borderWidth: 1.5,
+    borderColor: colors.primary,
+    borderStyle: 'dashed',
+    borderRadius: radius.sm,
+    padding: spacing.md,
+  },
   warning: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -189,7 +279,7 @@ const styles = StyleSheet.create({
   },
   ruleBlock: { alignItems: 'center', gap: spacing.sm },
   meta: { flexDirection: 'row', gap: spacing.lg, marginTop: spacing.xs },
-  setup: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.md },
+  setup: { flex: 1, alignItems: 'center', gap: spacing.md },
   setupLead: { textAlign: 'center', lineHeight: 24 },
   rulesBox: { gap: spacing.sm, width: '100%', marginVertical: spacing.sm },
   rule: { lineHeight: 22 },

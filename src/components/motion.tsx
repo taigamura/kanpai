@@ -51,6 +51,7 @@ export const enterPop = (delay = 0) =>
 
 export const enterBoom = (delay = 0) => BounceIn.delay(delay).duration(560);
 
+
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 // A Pressable that springs down on touch and back on release. The whole app's tap targets
@@ -111,6 +112,88 @@ export function FlipIn({
       { scale: 0.86 + p.value * 0.14 },
     ],
   }));
+  return <Animated.View style={[style, animatedStyle]}>{children}</Animated.View>;
+}
+
+// Stamp: a rubber stamp landing (big + tilted → slams to size with a small overshoot). Driven by a
+// shared value, NOT an `entering` Keyframe: on web, Keyframe entering animations left the element
+// stuck at position:absolute when a sibling mounted, sliding it under the content below.
+// Re-runs when `trigger` changes.
+export function Stamp({
+  delay = 0,
+  trigger,
+  children,
+  style,
+}: {
+  delay?: number;
+  trigger?: unknown;
+  children: React.ReactNode;
+  style?: StyleProp<ViewStyle>;
+}) {
+  const p = useSharedValue(0);
+  useEffect(() => {
+    p.value = 0;
+    p.value = withDelay(delay, withTiming(1, { duration: 460, easing: Easing.bezier(0.2, 1.4, 0.4, 1) }));
+  }, [delay, trigger, p]);
+  const animatedStyle = useAnimatedStyle(() => ({
+    opacity: Math.min(1, p.value * 2.5),
+    transform: [{ scale: 2.2 - 1.2 * p.value }, { rotate: `${(1 - p.value) * -8}deg` }],
+  }));
+  return <Animated.View style={[style, animatedStyle]}>{children}</Animated.View>;
+}
+
+// Drop: a card flipping down from edge-on (the 罰ゲーム card). Same shared-value approach as Stamp.
+export function Drop({
+  delay = 0,
+  trigger,
+  children,
+  style,
+}: {
+  delay?: number;
+  trigger?: unknown;
+  children: React.ReactNode;
+  style?: StyleProp<ViewStyle>;
+}) {
+  const p = useSharedValue(0);
+  useEffect(() => {
+    p.value = 0;
+    p.value = withDelay(delay, withTiming(1, { duration: 520, easing: Easing.bezier(0.2, 1.2, 0.4, 1) }));
+  }, [delay, trigger, p]);
+  const animatedStyle = useAnimatedStyle(() => ({
+    opacity: Math.min(1, p.value * 2),
+    transform: [{ perspective: 600 }, { rotateX: `${(1 - p.value) * -90}deg` }],
+  }));
+  return <Animated.View style={[style, animatedStyle]}>{children}</Animated.View>;
+}
+
+// A card dealt off the deck (A6): lifts, swings over edge-on and lands face-up with weight and a
+// small overshoot. Re-runs whenever `trigger` changes.
+export function DealIn({
+  trigger,
+  children,
+  style,
+}: {
+  trigger: unknown;
+  children: React.ReactNode;
+  style?: StyleProp<ViewStyle>;
+}) {
+  const p = useSharedValue(0);
+  useEffect(() => {
+    p.value = 0;
+    p.value = withSpring(1, { damping: 11, stiffness: 120, mass: 0.8 });
+  }, [trigger, p]);
+  const animatedStyle = useAnimatedStyle(() => {
+    const v = p.value;
+    return {
+      opacity: Math.min(1, v * 3),
+      transform: [
+        { perspective: 800 },
+        { translateY: (1 - v) * 60 - Math.sin(Math.min(1, v) * Math.PI) * 24 },
+        { rotateY: `${(1 - v) * 100}deg` },
+        { rotateZ: `${(1 - v) * -8}deg` },
+      ],
+    };
+  });
   return <Animated.View style={[style, animatedStyle]}>{children}</Animated.View>;
 }
 

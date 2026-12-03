@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
+import { hasLaunch } from '@/navigation/launch';
 import Animated, { FadeIn, FadeOut, runOnJS } from 'react-native-reanimated';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -92,7 +93,7 @@ function Router() {
     <GestureDetector gesture={swipeBack}>
       <Animated.View
         key={key}
-        entering={FadeIn.duration(240)}
+        entering={hasLaunch() ? undefined : FadeIn.duration(240)}
         exiting={FadeOut.duration(160)}
         style={styles.fill}
       >

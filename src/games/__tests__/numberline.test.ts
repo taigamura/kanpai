@@ -20,12 +20,28 @@ describe('意思疎通 outcome', () => {
     expect(out.loser).toBe('C');
   });
 
-  it('picks the single worst when errors differ', () => {
-    // True order A(5) < B(40) < C(60). Guess B, A, C → A off by 1, B off by 1, C correct.
+  it('makes a true tie a joint loss', () => {
+    // True order A(5) < B(40) < C(60). Guess B, A, C → A and B both off by 1 and by 35.
     const numbers = { A: 5, B: 40, C: 60 };
     const out = computeNumberLineOutcome(roster, numbers, ['B', 'A', 'C']);
-    // A err 1 (num 5), B err 1 (num 40) → tie broken by larger number → B.
-    expect(out.loser).toBe('B');
+    expect(out.losers).toEqual(['B', 'A']);
+  });
+
+  it('names the single worst when positional errors differ', () => {
+    const numbers = { A: 10, B: 50, C: 60 };
+    // Guess B, C, A: A err 2 (10 vs slot 60 → 50), B err 1, C err 1 → A alone.
+    const out = computeNumberLineOutcome(roster, numbers, ['B', 'C', 'A']);
+    expect(out.losers).toEqual(['A']);
+    // Guess C, A, B: C err 2 (60 vs slot 10 → 50), A err 1, B err 1 → C alone.
+    expect(computeNumberLineOutcome(roster, numbers, ['C', 'A', 'B']).losers).toEqual(['C']);
+  });
+
+  it('uses distance when positional errors tie', () => {
+    // 4 players. True P(1) < Q(2) < R(50) < S(99). Guess Q, P, S, R:
+    // all off by 1; P/Q dist 1, R/S dist 49 → R and S lose.
+    const r4 = ['P', 'Q', 'R', 'S'];
+    const out = computeNumberLineOutcome(r4, { P: 1, Q: 2, R: 50, S: 99 }, ['Q', 'P', 'S', 'R']);
+    expect(out.losers).toEqual(['S', 'R']);
   });
 
   it('handles an empty order defensively', () => {
