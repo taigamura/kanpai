@@ -65,6 +65,8 @@ export const fonts = {
   bodyMedium: 'ZenKakuGothicNew_500Medium',
   bodyBold: 'ZenKakuGothicNew_700Bold',
   bodyBlack: 'ZenKakuGothicNew_900Black',
+  // Instructions, captions, hints (the old thin grey body). RocknRoll One, navy (identity #06, 2026-12-05).
+  info: 'RocknRollOne_400Regular',
 };
 
 // UI Studio (web + __DEV__ only): snapshot the pristine defaults so the Studio panel can show

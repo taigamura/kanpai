@@ -33,9 +33,12 @@ export function T(
   }
 ) {
   const { style, dim, size, bold, black, display, ...rest } = props;
+  // `dim` = instructions / captions: RocknRoll One in full navy (was thin grey Zen Kaku).
   const family = display
     ? fonts.display
-    : black
+    : dim
+      ? fonts.info
+      : black
       ? fonts.bodyBlack
       : bold
         ? fonts.bodyBold
@@ -45,7 +48,7 @@ export function T(
       {...rest}
       style={[
         {
-          color: dim ? colors.textDim : colors.text,
+          color: colors.text,
           fontSize: size ?? font.body,
           fontFamily: family,
         },

@@ -11,8 +11,8 @@ import { ChatterGround } from './Screen';
 import { Logo } from './Logo';
 import { copy } from '@/content/copy';
 
-// Boot screen: the REAL home ground (ChatterGround) with the ワイワイ！ logotype (Logo.tsx) popping in letter by
-// letter, then the tagline fading up. Because the ground is the same one home renders, boot resolves
+// Boot screen: the REAL home ground (ChatterGround) with the ワイワイ！ dice logotype (Logo.tsx) tumbling in die by
+// die, then the tagline fading up. Because the ground is the same one home renders, boot resolves
 // into home in place with no background cut.
 //
 // `showLogo` is false only during the very first frames before the app fonts finish loading, so
@@ -54,5 +54,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 14,
   },
-  sub: { fontFamily: fonts.body, fontSize: 11, letterSpacing: 2, color: colors.textDim },
+  sub: { fontFamily: fonts.info, fontSize: 12, letterSpacing: 2, color: colors.text },
 });
