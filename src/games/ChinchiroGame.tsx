@@ -171,6 +171,13 @@ export function ChinchiroGame() {
           suffix={hasRoster ? copy.chinchiro.san : undefined}
           button={copy.chinchiro.roll}
           onStart={startRoll}
+          icon={
+            <View style={styles.diceRow}>
+              {[5, 3, 6].map((v) => (
+                <Icon key={v} name={`die-${v}` as IconName} size={40} color={colors.text} />
+              ))}
+            </View>
+          }
         />
       )}
 

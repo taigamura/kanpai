@@ -5,7 +5,8 @@ import * as Haptics from 'expo-haptics';
 import { GameFrame } from '@/components/GameFrame';
 import { T, Button, PlayingCard, RuleCard } from '@/components/ui';
 import { DealIn, Stamp, enterPop } from '@/components/motion';
-import { Delayed } from '@/components/reveal';
+import { Delayed, TurnChip } from '@/components/reveal';
+import { useAppState } from '@/state/AppState';
 import { spacing, font, colors, radius } from '@/theme/theme';
 import { PenaltyReveal } from './PenaltyReveal';
 import { copy, fmt } from '@/content/copy';
@@ -14,6 +15,8 @@ import { copy, fmt } from '@/content/copy';
 // 2026-12-03: a real 52-card deck (no repeats until it runs out), real suits, a tie is a push
 // (same rank = セーフ, no winner either way), a streak counter, and the reveal is staged:
 // the next card lands face-down, flips, THEN the verdict stamps in.
+// 2026-12-04: the phone stays in the middle of the table. With registered players the screen says
+// whose turn it is (「◯◯さんの番」), rotates after every guess, and a miss names the loser itself.
 
 const SUITS = ['♠', '♥', '♦', '♣'];
 const rankLabel = (n: number) => (n === 1 ? 'A' : n === 11 ? 'J' : n === 12 ? 'Q' : n === 13 ? 'K' : `${n}`);
@@ -45,6 +48,11 @@ export function HighLowGame() {
   const [showVerdict, setShowVerdict] = useState(false);
   const [streak, setStreak] = useState(0);
   const [round, setRound] = useState(0);
+  const { players } = useAppState();
+  const names = players.map((p) => p.name);
+  const [turn, setTurn] = useState(0);
+  const who = names.length ? names[turn % names.length] : null;
+  const nextWho = names.length ? names[(turn + 1) % names.length] : null;
 
   const take = (): Card => {
     if (deck.current.length === 0) deck.current = freshDeck();
@@ -55,6 +63,7 @@ export function HighLowGame() {
     deck.current = freshDeck();
     setCurrent(take());
     setStreak(0);
+    setTurn(0);
     setStarted(true);
   };
 
@@ -105,6 +114,7 @@ export function HighLowGame() {
     setFlipped(false);
     setShowVerdict(false);
     setResult(null);
+    setTurn((t) => t + 1);
   };
 
   const verdict =
@@ -124,6 +134,14 @@ export function HighLowGame() {
             </T>
           </Animated.View>
         </View>
+
+        {who ? (
+          <TurnChip name={who} suffix={copy.common.turnSuffix} />
+        ) : (
+          <T bold size={font.small} dim>
+            {copy.highlow.everyone}
+          </T>
+        )}
 
         <View style={styles.table}>
           <View style={styles.slot}>
@@ -175,10 +193,17 @@ export function HighLowGame() {
                   {verdict}
                 </T>
               </Stamp>
-              <Button title={result === 'lose' ? copy.highlow.nextRound : copy.highlow.continue} kind={result === 'lose' ? 'ghost' : 'accent'} onPress={cont} />
+              <Button
+                title={nextWho ? fmt(copy.common.turnNext, { name: nextWho }) : copy.highlow.continue}
+                kind={result === 'lose' ? 'ghost' : 'accent'}
+                onPress={cont}
+              />
               {result === 'lose' && (
                 <Delayed ms={350}>
-                  <PenaltyReveal loserLabel={copy.highlow.loserLabel} />
+                  <PenaltyReveal
+                    losers={who ? [who] : undefined}
+                    loserLabel={who ? fmt(copy.highlow.loserLabelName, { name: who }) : copy.highlow.loserLabel}
+                  />
                 </Delayed>
               )}
             </>

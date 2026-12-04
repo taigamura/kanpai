@@ -9,7 +9,9 @@
     "close": "閉じる",
     "add": "追加",
     "again": "もう一回",
-    "cross": "✕"
+    "cross": "✕",
+    "turnSuffix": "さんの番",
+    "turnNext": "次は {name} さん"
   },
   "home": {
     "rulesLabel": "遊び方",
@@ -113,7 +115,7 @@
   },
   "highlow": {
     "title": "ハイ&ロー",
-    "intro": "今のカードより、次のカードは上か下か。\nはずれたら罰ゲーム。同じ数字はセーフ。",
+    "intro": "スマホは真ん中に置いたまま、順番に予想。\n今のカードより、次は上か下か。はずれたら罰ゲーム。同じ数字はセーフ。",
     "start": "スタート",
     "currentCard": "現在のカード",
     "high": "ハイ",
@@ -126,11 +128,13 @@
     "nextCard": "次のカード",
     "left": "山札 残り{n}枚",
     "streak": "連続正解 {n}",
-    "nextRound": "次の人へ"
+    "nextRound": "次の人へ",
+    "loserLabelName": "はずれたのは {name} さん！",
+    "everyone": "順番に1人ずつ予想"
   },
   "chinchiro": {
     "title": "チンチロ",
-    "intro": "3つのサイコロを振って役を出そう。目なしなら1人3回まで振れます。\n一番弱い役の人は罰ゲーム。",
+    "intro": "スマホは真ん中に置いたまま、順番にサイコロを振ろう。目なしなら1人3回まで振れます。\n一番弱い役の人は罰ゲーム。",
     "playersLabel": "人数",
     "rosterLabel": "プレイヤー",
     "fromRoster": "プレイヤー：{names}",
@@ -156,7 +160,7 @@
     "roleHifumi": "ヒフミ（1-2-3）",
     "rolePoint": "{n}の目",
     "roleMenashi": "目なし（ションベン）",
-    "handoffHint": "スマホを渡してください",
+    "handoffHint": "サイコロを振る番",
     "san": "さん",
     "triesLeft": "目なし。あと{n}回振れます"
   },
@@ -234,7 +238,9 @@
     },
     "penaltyPlaceholder": "キングの罰を入力（例：語尾に「にゃん」）",
     "addPenalty": "キングの罰に追加",
-    "stackLabel": "たまったキングの罰（{n}）"
+    "stackLabel": "たまったキングの罰（{n}）",
+    "drawBy": "{name} さんが引く",
+    "fourthKingName": "最後のKを引いた {name} さんが、キングの罰を全部やります！"
   },
   "anketo": {
     "title": "匿名アンケート",
@@ -290,7 +296,9 @@
     "backToStart": "設定に戻る",
     "handoffHint": "スマホを渡してください",
     "handoffSuffix": "さんが出題",
-    "handoffNoteShort": "他の人にお題が見えないように！"
+    "handoffNoteShort": "他の人にお題が見えないように！",
+    "awardedSolo": "{describer} さんに ＋1点！",
+    "duoNote": "2人のときは、当てられたら出題者だけに得点。"
   },
   "numberline": {
     "title": "意思疎通",

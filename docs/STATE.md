@@ -120,7 +120,7 @@ historical.
 
 ## Ship pipeline (`/ship-ios`, ~/.claude/skills/ship-ios)
 Config in `.claude/ship.json`. Flow: commit → push → **build on the Mac over SSH** → scp ipa → **submit from WSL**.
-- **Mac build server:** taigamuras-MBP, `192.168.50.175`, ssh key `~/.ssh/simple-bookkeeping-buildserver`,
+- **Mac build server:** taigamuras-MBP, `192.168.50.175`, ssh key `~/.ssh/macbook-server`,
   repo at `~/dev/kanpai`, `eas` logged in as taigamura. Already cloned + deps installed.
 - **Build cmd (detached, poll ~20 min):** `EAS_SKIP_AUTO_FINGERPRINT=1 EAS_BUILD_NO_EXPO_GO_WARNING=true eas build -p ios --local --profile production`
 - **Submit (from WSL):** `npx eas-cli@21.8.0 submit -p ios --profile production --path <ipa> --non-interactive`
