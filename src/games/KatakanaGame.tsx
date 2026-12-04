@@ -132,10 +132,12 @@ export function KatakanaGame() {
 
     if (guesser) {
       void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+      // 2 players: both scoring every time would tie forever, so only the describer scores.
+      const duo = roster.length <= 2;
       const next = {
         ...scores,
         [describer]: (scores[describer] ?? 0) + 1,
-        [guesser]: (scores[guesser] ?? 0) + 1,
+        ...(duo ? {} : { [guesser]: (scores[guesser] ?? 0) + 1 }),
       };
       const reachedWin = next[describer] >= target || next[guesser] >= target;
       setScores(next);
@@ -181,6 +183,11 @@ export function KatakanaGame() {
             {copy.anketo.participantsPrefix}
             {roster.join('・')}
           </T>
+          {roster.length <= 2 && (
+            <T bold size={font.small} style={{ textAlign: 'center', color: colors.primary }}>
+              {copy.katakana.duoNote}
+            </T>
+          )}
           <Button title={copy.katakana.start} kind="accent" onPress={startGame} />
         </View>
       )}
@@ -250,7 +257,9 @@ export function KatakanaGame() {
           ) : (
             <Stamp>
               <T size={font.heading} black style={{ color: colors.accent, textAlign: 'center' }}>
-                {fmt(copy.katakana.awarded, { describer: lastResult.describer, guesser: lastResult.guesser })}
+                {roster.length <= 2
+                  ? fmt(copy.katakana.awardedSolo, { describer: lastResult.describer })
+                  : fmt(copy.katakana.awarded, { describer: lastResult.describer, guesser: lastResult.guesser })}
               </T>
             </Stamp>
           )}

@@ -7,7 +7,8 @@ import { Icon } from '@/components/Icon';
 import { T, Button, PlayingCard, RuleCard } from '@/components/ui';
 import { DealIn, Pulse, Stamp, enterPop } from '@/components/motion';
 import { PenaltyReveal } from './PenaltyReveal';
-import { useLock } from '@/components/reveal';
+import { useLock, TurnChip } from '@/components/reveal';
+import { useAppState } from '@/state/AppState';
 import { spacing, font, colors, radius } from '@/theme/theme';
 import { copy, fmt } from '@/content/copy';
 
@@ -17,6 +18,8 @@ import { copy, fmt } from '@/content/copy';
 // The K rule is the one thing to know up front, so the game opens with a one-page rule check.
 // 2026-12-03: each K's キングの罰 can be typed in and is kept as a list (the group no longer has
 // to remember them), and the 4th K ends in the shared 罰ゲーム reveal with that list as the card.
+// 2026-12-04: phone stays in the middle. With registered players the draw rotates by name
+// (「◯◯さんが引く」), so the 4th-K drawer is known and counted automatically.
 
 // Rank → rule text lives in the central copy document (content/copy.json).
 const RULES = copy.kingscup.rules;
@@ -47,6 +50,11 @@ export function KingsCupGame() {
   const [stack, setStack] = useState<string[]>([]); // the キングの罰 announced so far
   const [draft, setDraft] = useState('');
   const [added, setAdded] = useState(false); // this K's 罰 already recorded
+  const { players } = useAppState();
+  const names = players.map((p) => p.name);
+  const [drawn, setDrawn] = useState(0); // cards drawn this round → whose turn
+  const drawer = names.length && drawn > 0 ? names[(drawn - 1) % names.length] : null; // owns the shown card
+  const upNext = names.length ? names[drawn % names.length] : null;
 
   const rank = card ? Math.floor(card / 10) : 0;
   const suit = card != null ? SUITS[card % 10] : '';
@@ -63,6 +71,7 @@ export function KingsCupGame() {
     setCard(null);
     setStack([]);
     setDraft('');
+    setDrawn(0);
   };
 
   const addPenalty = () => {
@@ -92,6 +101,7 @@ export function KingsCupGame() {
     setDraft('');
     setDeck(next);
     setCard(c);
+    setDrawn((n) => n + 1);
   };
 
   // One-page rule check: the K rule is the only non-obvious one.
@@ -131,6 +141,10 @@ export function KingsCupGame() {
           </Pulse>
         )}
 
+        {drawer && (
+          <TurnChip name={drawer} suffix={copy.common.turnSuffix} />
+        )}
+
         <DealIn trigger={card}>
           {card ? (
             <PlayingCard label={`${RANK_LABEL[rank] ?? rank}${suit}`} red={suit === '♥' || suit === '♦'} size="lg" />
@@ -147,7 +161,8 @@ export function KingsCupGame() {
               </T>
             </Stamp>
             <PenaltyReveal
-              loserLabel={copy.kingscup.fourthKingBody}
+              losers={drawer ? [drawer] : undefined}
+              loserLabel={drawer ? fmt(copy.kingscup.fourthKingName, { name: drawer }) : copy.kingscup.fourthKingBody}
               fixed={stack}
               fixedLabel={fmt(copy.kingscup.stackLabel, { n: stack.length })}
             />
@@ -217,7 +232,15 @@ export function KingsCupGame() {
         ) : (
           <DrawButton
             key={`draw-${card ?? 'none'}`}
-            title={deck.length === 0 ? copy.kingscup.reshuffle : card ? copy.kingscup.nextCard : copy.kingscup.drawCard}
+            title={
+              deck.length === 0
+                ? copy.kingscup.reshuffle
+                : upNext
+                  ? fmt(copy.kingscup.drawBy, { name: upNext })
+                  : card
+                    ? copy.kingscup.nextCard
+                    : copy.kingscup.drawCard
+            }
             onPress={draw}
           />
         )}

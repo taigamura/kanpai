@@ -161,8 +161,11 @@ export function HandoffCard({
   button,
   onStart,
   children,
+  icon,
   style,
 }: {
+  // Replaces the spinning phone (open-turn games where the phone stays on the table).
+  icon?: React.ReactNode;
   hint: string;
   name: string;
   suffix?: string;
@@ -198,9 +201,13 @@ export function HandoffCard({
   const btnStyle = useAnimatedStyle(() => ({ transform: [{ scale: breathe.value }] }));
   return (
     <Animated.View style={[styles.hand, cardStyle, style]}>
-      <Animated.View style={[styles.phone, phoneStyle]}>
-        <View style={styles.phoneScreen} />
-      </Animated.View>
+      {icon ? (
+        <Animated.View style={phoneStyle}>{icon}</Animated.View>
+      ) : (
+        <Animated.View style={[styles.phone, phoneStyle]}>
+          <View style={styles.phoneScreen} />
+        </Animated.View>
+      )}
       <T bold size={font.small} dim style={{ textAlign: 'center' }}>
         {hint}
       </T>
@@ -286,8 +293,49 @@ const styles = StyleSheet.create({
     paddingBottom: 11,
   },
   phoneScreen: { flex: 1, borderRadius: 3, backgroundColor: colors.blue },
+  turn: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    gap: 4,
+    maxWidth: '100%',
+    backgroundColor: colors.blue,
+    borderWidth: 2.5,
+    borderColor: colors.text,
+    borderRadius: radius.pill,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: 6,
+    shadowColor: colors.yellow,
+    shadowOpacity: 1,
+    shadowRadius: 0,
+    shadowOffset: { width: 3, height: 3 },
+  },
 });
 
+
+// ── TurnChip ───────────────────────────────────────────────────────────────────
+// 「◯◯さんの番」 for open-turn games where the phone stays in the middle of the table
+// (ハイ&ロー, キングカード): nobody passes it, the screen just says whose go it is.
+export function TurnChip({ name, suffix }: { name: string; suffix: string }) {
+  const pop = useSharedValue(0);
+  useEffect(() => {
+    pop.value = 0;
+    pop.value = withSpring(1, { damping: 10, stiffness: 240 });
+  }, [name, pop]);
+  const st = useAnimatedStyle(() => ({
+    opacity: Math.min(1, pop.value * 1.5),
+    transform: [{ scale: 0.7 + pop.value * 0.3 }, { rotate: `${(1 - pop.value) * -5}deg` }],
+  }));
+  return (
+    <Animated.View style={[styles.turn, st]}>
+      <T display size={22} style={{ color: colors.cream }} numberOfLines={1}>
+        {name}
+      </T>
+      <T bold size={font.small} style={{ color: colors.cream }}>
+        {suffix}
+      </T>
+    </Animated.View>
+  );
+}
 
 // ── Delayed ────────────────────────────────────────────────────────────────────
 // Mounts children after `ms`, so a verdict (and its entering animation) waits for the build-up

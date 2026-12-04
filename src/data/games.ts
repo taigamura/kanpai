@@ -35,7 +35,7 @@ export const GAMES: GameDef[] = [
     subtitle: '数字を言葉にして、小さい順に並ぶ',
     icon: 'game-numberline',
     needsRoster: true,
-    minPlayers: 3,
+    minPlayers: 2,
     status: 'playable',
     rules: [
       '各自こっそり1〜100の数字が配られます。お題に沿って、その数字の大きさを表す言葉で表現。',
@@ -49,11 +49,11 @@ export const GAMES: GameDef[] = [
     subtitle: 'カタカナ語をカタカナ・英語ぬきで説明',
     icon: 'game-katakana',
     needsRoster: true,
-    minPlayers: 3,
+    minPlayers: 2,
     status: 'playable',
     rules: [
       '出題者だけがカタカナのお題を見て、カタカナ語と英語を使わず日本語だけで説明します。',
-      '制限時間内に誰かが当てたら、出題者と当てた人の両方に得点。',
+      '制限時間内に誰かが当てたら、出題者と当てた人の両方に得点（2人のときは出題者だけ）。',
       '目標点に最初に到達した人の勝ち。最下位の人が罰ゲーム。',
     ],
   },
@@ -108,7 +108,7 @@ export const GAMES: GameDef[] = [
     minPlayers: 1,
     status: 'playable',
     rules: [
-      '表示されたカードより、次が上（ハイ）か下（ロー）かを予想。',
+      'スマホを真ん中に置いて、順番に次のカードが上（ハイ）か下（ロー）かを予想。',
       '当たれば次の人へ、外れたら負け。',
       '負けた人は罰ゲーム。',
     ],

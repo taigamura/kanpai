@@ -10,7 +10,7 @@
   "buildServer": {
     "host": "192.168.50.175",
     "user": "taigamura",
-    "sshKey": "~/.ssh/simple-bookkeeping-buildserver",
+    "sshKey": "~/.ssh/macbook-server",
     "repoPath": "~/dev/kanpai",
     "pathPrepend": "/usr/local/bin:/opt/homebrew/bin",
     "logPath": "/tmp/kanpai-build.log",
