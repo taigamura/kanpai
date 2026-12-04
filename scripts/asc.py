@@ -12,6 +12,8 @@ Known ids (version 1.0.5, created 2026-12-03 as 1.0.4 and renamed; 1.0.3 is live
   VER_LOC      ja appStoreVersionLocalization -> PATCH description, keywords, promotionalText, whatsNew
   REVIEW       appStoreReviewDetail -> PATCH notes
   SHOT_SET     APP_IPHONE_65 screenshot set (upload the 1284x2778 files from store-assets/appstore_6.7)
+  SHOT_SET_67  APP_IPHONE_67 (6.9") screenshot set, added 2026-12-05 (1320x2868 files from store-assets/appstore_6.9)
+  Upload: POST /v1/appScreenshots {fileName,fileSize,set} -> PUT each uploadOperation -> PATCH {uploaded, sourceFileChecksum md5}.
 Live-version locks: only promotionalText is editable on a READY_FOR_SALE version; marketingUrl,
 supportUrl, description, etc. need a new version (PATCH returns 409 STATE_ERROR).
 New version: POST /v1/appStoreVersions {platform IOS, versionString, releaseType AFTER_APPROVAL} copies
@@ -40,6 +42,7 @@ INFO_LOC = '614e3aec-6a45-477e-acf6-bf6c976a8b79'
 VER_LOC = '3f204a3b-098c-45d7-9315-bd2902a2662c'
 REVIEW = '8197c363-3037-48f7-9f1f-ff933a35c848'
 SHOT_SET = '8f1eaafe-b3d4-4ef6-8977-4b9b24e30558'
+SHOT_SET_67 = '58492cc1-df79-4451-a91d-7dae52d3643a'
 
 
 def tok():

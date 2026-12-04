@@ -1,6 +1,6 @@
 # カンパイ！ — Current State (session handoff)
 
-_Last updated 2026-12-04 (1.0.5 build 27 uploaded: phone-in-the-middle turns, 2-player 英語禁止/意思疎通)._
+_Last updated 2026-12-05 (1.0.5 build 28 uploaded: dice identity; new store screenshots on ASC)._
 
 **2026-10-02: v1.0 (build 16) was REJECTED under Guideline 4.3(b)** ("primarily a drinking game
 app… facilitates games that encourage users to drink"; reviewed on iPad Air 11″ M3 in iPhone-compat
@@ -17,16 +17,14 @@ historical.
   bundle, 8 games. **Hard rule: no drinking content anywhere** (code, copy, お題, store metadata,
   visuals), since v1.0 build 16 was rejected under Guideline 4.3(b) as a drinking-game app.
 - **Look:** risograph speech bubbles (pink paper, blue + yellow bubbles drifting slowly, navy ink).
-- **Status (2026-12-04): v1.0.5 build 27 UPLOADED to TestFlight, NOT submitted** (build 26 + PR #25 play fixes,
-  commit `d611eda`, EAS submission `66ef1af7`). Build 26 is superseded. The ASC version created as 1.0.4 was never
-  submitted and was renamed 1.0.5 (whatsNew set); build 25 (1.0.4) is orphaned. 1.0.5 = bento home, L2 "pass the phone"
-  logo (`src/components/Logo.tsx`), animations A1–A10 (`design/mockups/motion-mockups.html`; shared reveal/handoff/
-  TurnChip in `src/components/reveal.tsx`), game fixes (チンチロ 3-throw cap, アンケート select+confirm vote, 意思疎通
-  fair tie-break, キングカード penalty list + 4th-K reveal, ハイ&ロー real deck), and PR #25: phone-in-the-middle turns
-  (ハイ&ロー / キングカード rotate 「◯◯さんの番」 by registered player and name the loser; チンチロ dice turn card),
-  英語禁止 + 意思疎通 min 2 players (英語禁止 describer-only scoring at 2). Web-verified only. **v1.0.3 build 24 is live.**
-  **Next:** test build 27 on iPhone (motion, haptics, Modal blast) → attach build 27 + submit 1.0.5 → retake store
-  screenshots → search-rank re-check → 5–10 ratings → 広告診断 fill → ¥300 purchase.
+- **Status (2026-12-05): v1.0.5 build 28 UPLOADED to TestFlight, NOT submitted** (PR #26 dice identity, commit
+  `aed60ae`, EAS submission `f1c5467b`; supersedes 27/26). 1.0.5 = bento home, **dice identity** (#06 of
+  `design/mockups/identity-20.html`: ワ-die app icon, transparent splash die `assets/splash.png`, `Logo.tsx` dice tumble-in
+  + idle re-roll, instruction text `T dim` = RocknRoll One navy), animations A1–A10 (shared reveal/handoff/TurnChip in
+  `src/components/reveal.tsx`), game fixes, PR #25 phone-in-the-middle turns + 2-player 英語禁止/意思疎通.
+  **Store screenshots replaced on the 1.0.5 listing** (6 dice panels, 6.5″ + new 6.9″ set). Web-verified only.
+  **v1.0.3 build 24 is live.**
+  **Next:** test build 28 on iPhone (dice logo, icon, motion, haptics, Modal blast) → attach build 28 + submit 1.0.5 → search-rank re-check → 5–10 ratings → 広告診断 fill → ¥300 purchase.
   Web gotcha: Reanimated `entering` Keyframes left elements stuck at position:absolute when a sibling mounted;
   use the shared-value `Stamp`/`Drop`/`DealIn` components in `motion.tsx` instead.
 - **Ads:** wiring OK; pre-launch NO_FILL seen in build 20 広告診断 panel. Recheck on the live build.
@@ -82,7 +80,7 @@ historical.
   multiply blend, group opacity) each drifting a few dozen pt on a 27–40s eased loop (Reduce Motion
   freezes them). No tilt sensor anymore. Home tiles + RuleCard get a hard yellow offset shadow
   ("misregistration"); logotype is blue with a yellow offset. Boot = logo pop-in over the same
-  ground (`LoadingScreen.tsx`). Icon: two overlapping riso bubbles with 「!?」 (`assets/icon.svg`;
+  ground (`LoadingScreen.tsx`). Icon (until 1.0.5): two overlapping riso bubbles with 「!?」 (`assets/icon.svg`, now unused; 1.0.5 icon = ワ die;
   overlap drawn manually since librsvg ignores mix-blend-mode). Splash bg `#FFE3E8`.
   (A melon cream-soda theme shipped in build 17 first; it was dropped as still too drink-like.)
 - **Home order** leads with the original games: 意思疎通, 英語禁止, 匿名アンケート, then 山手線,
@@ -128,15 +126,18 @@ Config in `.claude/ship.json`. Flow: commit → push → **build on the Mac over
 - **Submit (from WSL):** `npx eas-cli@21.8.0 submit -p ios --profile production --path <ipa> --non-interactive`
 - **Credentials already minted** (distribution cert reused, provisioning profile created). The one-time
   keychain-unlock first build is DONE — future builds run unattended.
-- **Newest build:** **27** (2026-12-04, v1.0.5, commit `d611eda`, EAS submission `66ef1af7`; ran alongside another repo's Mac build, ~30 min). Previous: 26 (`f8825dc`). Queued behind a wikirace build via a Mac-side wait script (`/tmp/kanpai-queue.sh`: loop on `pgrep -f "node .*eas build"`, a pattern that can't match the script itself). Mac checkout: `npm ci` there after any dep change (local builds use the checkout's lockfile); a stray `fsevents` lockfile edit on the Mac is stashed, not a real change.
+- **Newest build:** **28** (2026-12-05, v1.0.5, commit `aed60ae`, EAS submission `f1c5467b`; new font dep, so `npm ci` on the Mac first). Previous: 27 (`d611eda`). Queued behind a wikirace build via a Mac-side wait script (`/tmp/kanpai-queue.sh`: loop on `pgrep -f "node .*eas build"`, a pattern that can't match the script itself). Mac checkout: `npm ci` there after any dep change (local builds use the checkout's lockfile); a stray `fsevents` lockfile edit on the Mac is stashed, not a real change.
 - **Slow Mac / parallel builds:** if fastlane dies on `xcodebuild -showBuildSettings timed out`, rerun
   with `FASTLANE_XCODEBUILD_SETTINGS_TIMEOUT=120 FASTLANE_XCODEBUILD_SETTINGS_RETRIES=3` prepended
   (happens when another project is building on the Mac at the same time).
 - **ASC API:** `scripts/asc.py` (shared key, ids for version 1.0 / ja listing / screenshot set /
   review notes). Name, subtitle, keywords, description, review notes, age rating, screenshots, and
   build attachment can all be pushed from WSL. Resolution Center replies + Submit for Review are UI-only.
-- **Store screenshots:** captured from dev-web with Playwright at 440×956@3x (seeded players, mocked
-  community お題), then framed into panels. Metro on WSL often misses file edits: restart
+- **Store screenshots:** captured from dev-web with Playwright at 440×956@3x (seeded players), then
+  cropped to the app area (dev-web draws its own device frame: crop x72–1248, y156–2712 at 3x) and framed
+  into dice-identity panels (dotted paper, tilted dice, Dela headline + RocknRoll sub). 2026-12-05 set: home,
+  罰ゲーム reveal, アンケート, 英語禁止, 意思疎通, turns; uploaded to 1.0.5 as APP_IPHONE_65 (6.7 files) +
+  APP_IPHONE_67 (6.9 files). Metro on WSL often misses file edits: restart
   `npx expo start --web --clear` before capturing.
 
 ## Critical gotchas — DO NOT LOSE
