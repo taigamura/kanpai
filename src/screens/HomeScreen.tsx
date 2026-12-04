@@ -199,9 +199,9 @@ export function HomeScreen() {
               <Icon name="settings" size={24} color={colors.text} />
             </PressableScale>
           </View>
-          <Logo />
+          <Logo size={0.9} />
           <Animated.View entering={FadeIn.delay(700).duration(400)}>
-            <T bold size={font.small} style={styles.headerSub}>
+            <T dim size={font.small} style={styles.headerSub}>
               {copy.brand.tagline}
             </T>
           </Animated.View>
@@ -315,7 +315,7 @@ export function HomeScreen() {
 
 const styles = StyleSheet.create({
   header: { alignItems: 'center', paddingTop: spacing.sm, paddingBottom: spacing.sm },
-  headerSub: { marginTop: spacing.xs, letterSpacing: 1.5, color: colors.textDim },
+  headerSub: { marginTop: spacing.xs, letterSpacing: 1.5, color: colors.text },
   gearWrap: { position: 'absolute', top: 0, right: 0, zIndex: 2, padding: spacing.sm },
   grid: { padding: spacing.md, gap: spacing.md },
   bento: { flexDirection: 'row', gap: GAP },

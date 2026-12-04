@@ -3,79 +3,68 @@ import { View, StyleSheet } from 'react-native';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
-  withRepeat,
+  withDelay,
+  withSpring,
   withTiming,
-  interpolateColor,
+  withSequence,
   cancelAnimation,
   useReducedMotion,
   Easing,
-  ZoomIn,
   type SharedValue,
 } from 'react-native-reanimated';
 import { colors, fonts } from '@/theme/theme';
 import { copy } from '@/content/copy';
 
-// ワイワイ！ logotype, L2 "pass the phone" (2026-12-03; design/mockups/motion-mockups.html).
-// The five glyphs sit on an arc like players around a table. A phone hops seat to seat and
-// whoever holds it lights up in a riso ink: the app's own mechanic (スマホ1台をまわす) as the mark.
-// Doubles as the boot loader, the way wikirace's loader fills in its route.
+// ワイワイ！ logotype, #06 "Dice" (2026-12-05; design/mockups/identity-20.html). Each glyph is a die:
+// they tumble in one after another on boot, then every few seconds one die re-rolls (hop + spin)
+// so the home title stays alive. Same mark as the app icon (a single ワ die) and the splash.
+// Built on shared values, not Keyframe `entering` (web leaves Keyframe elements stuck).
 // Glyphs come from copy.brand.name so the logo can't drift from the brand string.
 
-const BOX_W = 260;
-const BOX_H = 136;
-const SEATS: [number, number][] = [
-  [24, 110],
-  [76, 66],
-  [130, 50],
-  [184, 66],
-  [236, 110],
+const DIE = 44;
+const GAP = 7;
+const FACES: { bg: string; fg: string }[] = [
+  { bg: colors.card, fg: colors.text },
+  { bg: colors.yellow, fg: colors.text },
+  { bg: colors.blue, fg: colors.cream },
+  { bg: colors.card, fg: colors.text },
+  { bg: colors.primary, fg: colors.cream },
 ];
-const INK = [colors.blue, colors.yellow, colors.primary, colors.blue, colors.primary];
-const CYCLE_MS = 3200;
-const HOLD = 0.62; // share of each step the phone rests on a seat
+const STAGGER = 110;
+const IDLE_MS = 2600; // one die re-rolls this often
 
-function litAmount(phase: number, i: number) {
-  'worklet';
-  const d = (phase - i + SEATS.length) % SEATS.length;
-  if (d < 0.08) return d / 0.08;
-  if (d < HOLD) return 1;
-  if (d < HOLD + 0.12) return 1 - (d - HOLD) / 0.12;
-  return 0;
-}
-
-function Seat({ i, ch, phase, s, still }: { i: number; ch: string; phase: SharedValue<number>; s: number; still: boolean }) {
-  const r = (i === SEATS.length - 1 ? 25 : 22) * s;
+function Die({ i, ch, s, enter, roll }: { i: number; ch: string; s: number; enter: SharedValue<number>; roll: SharedValue<number> }) {
+  const face = FACES[i % FACES.length];
   const st = useAnimatedStyle(() => {
-    const L = still ? 1 : litAmount(phase.value, i);
+    const e = enter.value; // 0 → 1 (spring may overshoot)
+    const r = roll.value; // 0 → 1 per re-roll
+    const hop = Math.sin(Math.PI * Math.min(1, Math.max(0, r))) * -16 * s;
     return {
-      backgroundColor: interpolateColor(L, [0, 1], [colors.bg, INK[i]]),
-      borderColor: interpolateColor(L, [0, 1], ['rgba(24,32,61,0.4)', colors.text]),
-      transform: [{ scale: 1 + 0.1 * L }],
+      opacity: Math.min(1, Math.max(0, e * 3)),
+      transform: [
+        { translateY: (1 - e) * -70 * s + hop },
+        { rotate: `${(1 - e) * -260 + r * 360}deg` },
+      ],
     };
   });
-  const tx = useAnimatedStyle(() => {
-    const L = still ? 1 : litAmount(phase.value, i);
-    const on = INK[i] === colors.yellow ? colors.text : colors.cream;
-    return { color: interpolateColor(L, [0, 1], ['rgba(24,32,61,0.45)', on]) };
-  });
+  const size = DIE * s;
   return (
     <Animated.View
-      entering={ZoomIn.delay(80 + i * 90).springify().damping(12)}
       style={[
-        styles.seat,
+        styles.die,
         {
-          left: SEATS[i][0] * s - r,
-          top: SEATS[i][1] * s - r,
-          width: r * 2,
-          height: r * 2,
-          borderRadius: r,
-          borderWidth: Math.max(1.5, 2.2 * s),
+          width: size,
+          height: size,
+          borderRadius: 10 * s,
+          borderWidth: Math.max(1.5, 2.5 * s),
+          backgroundColor: face.bg,
+          shadowOffset: { width: 3 * s, height: 3 * s },
         },
         st,
       ]}
     >
       <Animated.Text
-        style={[{ fontFamily: fonts.display, fontSize: (i === SEATS.length - 1 ? 28 : 22) * s, includeFontPadding: false }, tx]}
+        style={{ fontFamily: fonts.display, fontSize: 24 * s, color: face.fg, includeFontPadding: false }}
       >
         {ch}
       </Animated.Text>
@@ -85,69 +74,62 @@ function Seat({ i, ch, phase, s, still }: { i: number; ch: string; phase: Shared
 
 export function Logo({ size = 1 }: { size?: number }) {
   const reduce = useReducedMotion();
-  const phase = useSharedValue(0);
-  const glyphs = Array.from(copy.brand.name).slice(0, SEATS.length);
-  useEffect(() => {
-    if (reduce) return;
-    phase.value = 0;
-    phase.value = withRepeat(withTiming(SEATS.length, { duration: CYCLE_MS, easing: Easing.linear }), -1, false);
-    return () => cancelAnimation(phase);
-  }, [phase, reduce]);
+  const glyphs = Array.from(copy.brand.name).slice(0, FACES.length);
+  // Fixed hook count: one enter + one roll value per die (the brand name is 5 glyphs).
+  const e0 = useSharedValue(0), e1 = useSharedValue(0), e2 = useSharedValue(0), e3 = useSharedValue(0), e4 = useSharedValue(0);
+  const r0 = useSharedValue(0), r1 = useSharedValue(0), r2 = useSharedValue(0), r3 = useSharedValue(0), r4 = useSharedValue(0);
+  const enters = [e0, e1, e2, e3, e4];
+  const rolls = [r0, r1, r2, r3, r4];
 
-  const s = size;
-  const phoneStyle = useAnimatedStyle(() => {
-    const raw = reduce ? 2 : phase.value;
-    const p = Number.isFinite(raw) ? Math.max(0, raw) : 0;
-    const seg = Math.floor(p) % SEATS.length;
-    const u = p - Math.floor(p);
-    const a = SEATS[seg] ?? SEATS[0];
-    const b = SEATS[(seg + 1) % SEATS.length] ?? SEATS[0];
-    let w = 0;
-    if (u > HOLD) {
-      const x = (u - HOLD) / (1 - HOLD);
-      w = x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  useEffect(() => {
+    if (reduce) {
+      enters.forEach((v) => (v.value = 1));
+      return;
     }
-    const x = a[0] + (b[0] - a[0]) * w;
-    const y = a[1] + (b[1] - a[1]) * w - Math.sin(Math.PI * w) * 16;
-    const tilt = ((x - BOX_W / 2) / (BOX_W / 2)) * 22;
-    return {
-      transform: [{ translateX: x * s - 10 * s }, { translateY: (y - 40) * s - 16 * s }, { rotate: `${tilt}deg` }],
+    enters.forEach((v, i) => {
+      v.value = 0;
+      v.value = withDelay(80 + i * STAGGER, withSpring(1, { damping: 11, stiffness: 170 }));
+    });
+    // Idle: re-roll one die at a time, left to right, after the entrance settles.
+    let k = 0;
+    const id = setInterval(() => {
+      const v = rolls[k % rolls.length];
+      v.value = 0;
+      v.value = withSequence(
+        withTiming(1, { duration: 520, easing: Easing.bezier(0.3, 0.9, 0.4, 1) }),
+        withTiming(0, { duration: 0 }),
+      );
+      k += 1;
+    }, IDLE_MS);
+    return () => {
+      clearInterval(id);
+      [...enters, ...rolls].forEach((v) => cancelAnimation(v));
     };
-  });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reduce]);
 
   return (
     <View
-      style={{ width: BOX_W * s, height: BOX_H * s }}
+      style={[styles.row, { gap: GAP * size, paddingTop: 18 * size }]}
       accessible
       accessibilityRole="header"
       accessibilityLabel={copy.brand.name}
     >
       {glyphs.map((ch, i) => (
-        <Seat key={i} i={i} ch={ch} phase={phase} s={s} still={!!reduce} />
+        <Die key={i} i={i} ch={ch} s={size} enter={enters[i]} roll={rolls[i]} />
       ))}
-      <Animated.View
-        entering={ZoomIn.delay(600).springify()}
-        style={[styles.phone, { width: 20 * s, height: 32 * s, borderRadius: 5 * s, padding: 3 * s, paddingBottom: 6 * s }, phoneStyle]}
-      >
-        <View style={styles.phoneScreen} />
-      </Animated.View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  seat: { position: 'absolute', alignItems: 'center', justifyContent: 'center', borderStyle: 'solid' },
-  phone: {
-    position: 'absolute',
-    left: 0,
-    top: 0,
-    backgroundColor: colors.text,
-    borderWidth: 2,
-    borderColor: colors.cream,
-    shadowColor: colors.yellow,
+  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
+  die: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderColor: colors.text,
+    shadowColor: colors.text,
     shadowOpacity: 1,
     shadowRadius: 0,
-    shadowOffset: { width: 2, height: 2 },
   },
-  phoneScreen: { flex: 1, borderRadius: 2, backgroundColor: colors.yellow },
 });

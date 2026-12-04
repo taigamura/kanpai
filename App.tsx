@@ -12,6 +12,7 @@ import {
   ZenKakuGothicNew_700Bold,
   ZenKakuGothicNew_900Black,
 } from '@expo-google-fonts/zen-kaku-gothic-new';
+import { RocknRollOne_400Regular } from '@expo-google-fonts/rocknroll-one';
 
 import { colors } from '@/theme/theme';
 import { AppStateProvider, useAppState } from '@/state/AppState';
@@ -134,6 +135,7 @@ function AppBody() {
     ZenKakuGothicNew_500Medium,
     ZenKakuGothicNew_700Bold,
     ZenKakuGothicNew_900Black,
+    RocknRollOne_400Regular,
   });
   // Hold the boot logo for at least its full run so the boot animation is always seen, even when
   // fonts resolve instantly from the bundle.

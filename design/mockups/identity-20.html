@@ -1,0 +1,415 @@
+<title>ワイワイ！ Identity Mockups</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Zen+Maru+Gothic:wght@700;900&family=M+PLUS+Rounded+1c:wght@700;800&family=Mochiy+Pop+One&family=Reggae+One&family=RocknRoll+One&family=DotGothic16&family=Potta+One&family=Klee+One:wght@600&family=Kiwi+Maru:wght@500&family=Murecho:wght@600;800&family=BIZ+UDPGothic:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one row per identity system, four panels left to right: icon → boot → home → instruction text. */
+:root{
+  --page:#F4EEF0; --fg:#18203D; --muted:#5A5F7A; --rule:rgba(24,32,61,.12); --chip:#fff;
+  /* app inks (fixed: these depict the app, not the page chrome) */
+  --paper:#FFE3E8; --blue:#2E5BD8; --yellow:#FFD23F; --pink:#F0436A; --ink:#18203D; --white:#fff;
+  --f-display:"Dela Gothic One",system-ui,sans-serif; --f-body:"Zen Kaku Gothic New",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#15172A;--fg:#ECEAF4;--muted:#A2A6C4;--rule:rgba(236,234,244,.14);--chip:#22253D;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#15172A;--fg:#ECEAF4;--muted:#A2A6C4;--rule:rgba(236,234,244,.14);--chip:#22253D;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);color:var(--fg);font-family:var(--f-body);padding-block:28px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+header h1{font-family:var(--f-display);font-size:26px;text-wrap:balance}
+header p{color:var(--muted);font-size:14px;line-height:1.7;margin-top:6px;max-width:68ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.legend span{font-size:12px;font-weight:700;background:var(--chip);border:1px solid var(--rule);border-radius:99px;padding:4px 10px}
+.ctrl{display:flex;gap:8px;margin-top:12px}
+.ctrl button{font:700 13px var(--f-body);border:2px solid var(--fg);background:transparent;color:var(--fg);border-radius:99px;padding:6px 14px;cursor:pointer}
+.ctrl button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+section.sys{border-top:1px solid var(--rule);padding-top:18px;display:flex;flex-direction:column;gap:12px}
+.sys h2{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:18px}
+.sys h2 .n{font-family:var(--f-display);font-size:22px;color:var(--pink);font-variant-numeric:tabular-nums}
+.sys h2 small{font-size:13px;color:var(--muted);font-weight:500}
+.sys .why{font-size:13.5px;line-height:1.7;color:var(--muted);max-width:80ch}
+.row{display:grid;grid-template-columns:120px 200px 200px minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:760px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}.row .infoP{grid-column:1/-1}}
+.pan{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.pan > b{font-size:11px;letter-spacing:.12em;color:var(--muted)}
+.icon{width:96px;height:96px;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 6px 16px rgba(0,0,0,.18);display:grid;place-items:center}
+.icon + i{font-style:normal;font-size:11px;color:var(--muted)}
+.ph{width:200px;height:400px;border-radius:26px;background:#0b0b0e;padding:6px;box-shadow:0 10px 24px rgba(0,0,0,.22)}
+.scr{position:relative;width:100%;height:100%;border-radius:21px;overflow:hidden;background:var(--paper)}
+.dots{background-color:var(--paper);background-image:radial-gradient(rgba(240,67,106,.16) 1.2px,transparent 1.4px);background-size:9px 9px}
+.boot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.boot .tl{font:700 9px var(--f-body);letter-spacing:.18em;color:var(--ink);opacity:.85}
+.home{display:flex;flex-direction:column;align-items:center;padding:22px 9px 9px;gap:6px}
+.fit{width:calc(240px * var(--s));height:calc(140px * var(--s));flex:none;position:relative}
+.stage{position:absolute;left:0;top:0;width:240px;height:140px;display:grid;place-items:center;transform:scale(var(--s));transform-origin:0 0;white-space:nowrap}
+.boot .fit{--s:.76}.home .fit{--s:.55}
+.home .tl{font:700 7px var(--f-body);letter-spacing:.14em;color:var(--ink);opacity:.8}
+.tiles{width:100%;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:30px;gap:5px;margin-top:2px}
+.tiles i{border:1.5px solid var(--ink);border-radius:7px;box-shadow:2px 2px 0 var(--ink)}
+.tiles i:nth-child(1){grid-column:1/-1;grid-row:span 2;background:var(--blue)}
+.tiles i:nth-child(2){background:var(--yellow)}.tiles i:nth-child(3){background:var(--white)}
+.tiles i:nth-child(4){background:var(--pink)}.tiles i:nth-child(5){background:var(--yellow)}
+.tiles i:nth-child(6){background:var(--white)}.tiles i:nth-child(7){background:var(--blue)}
+.infoP{align-items:stretch}
+.infoP > b{align-self:flex-start}
+.spec{font-size:11.5px;color:var(--muted);line-height:1.5}
+.card{background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:5px 5px 0 var(--yellow);color:var(--ink);max-width:380px}
+.card .lab{display:inline-block;font:700 11px var(--f-body);letter-spacing:.15em;color:#fff;background:var(--blue);border-radius:99px;padding:3px 10px;margin-bottom:8px}
+
+/* the current state, for comparison */
+.old-dim{font:400 15px/1.7 var(--f-body);color:#4B5275}
+
+/* loop + replay */
+.anim *{animation-play-state:running}
+.paused *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.sys *{animation:none!important}}
+
+/* ===== shared keyframes ===== */
+@keyframes popIn{0%{transform:scale(0)}8%{transform:scale(1.18)}12%,86%{transform:scale(1)}94%,100%{transform:scale(0)}}
+@keyframes fadeLoop{0%,10%{opacity:0;transform:translateY(6px)}18%,86%{opacity:1;transform:none}94%,100%{opacity:0}}
+
+/* ===== 01 Bubble Pop ===== */
+.k1{position:relative;width:210px;height:110px}
+.k1 .b{position:absolute;font:30px var(--f-display);padding:10px 18px 12px;border-radius:26px;line-height:1;animation:popIn 4s cubic-bezier(.3,1.5,.5,1) infinite both}
+.k1 .b::after{content:"";position:absolute;bottom:-14px;border:9px solid transparent}
+.k1 .b1{left:0;top:0;background:var(--blue);color:#fff;transform-origin:20% 100%}
+.k1 .b1::after{left:22px;border-top:16px solid var(--blue);border-left-width:4px}
+.k1 .b2{right:0;top:44px;background:var(--yellow);color:var(--ink);animation-delay:.35s;transform-origin:80% 100%;mix-blend-mode:multiply}
+.k1 .b2::after{right:26px;border-top:16px solid var(--yellow);border-right-width:4px}
+.k1i{position:relative;width:96px;height:96px}
+.k1i .b{position:absolute;font:17px var(--f-display);padding:7px 9px 8px;border-radius:14px;line-height:1}
+.k1i .b1{left:8px;top:16px;background:var(--blue);color:#fff}
+.k1i .b2{right:6px;top:44px;background:var(--yellow);color:var(--ink);mix-blend-mode:multiply}
+.i1{font:700 15px/1.75 "Zen Maru Gothic",var(--f-body);color:var(--ink)}
+
+/* ===== 02 Pass the Phone ===== */
+.k2{position:relative;width:230px;height:120px}
+.k2 .s{position:absolute;width:42px;height:42px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center;font:21px var(--f-display);background:var(--paper);color:rgba(24,32,61,.45);animation:lit2 3.5s steps(1) infinite}
+.k2 .s:nth-child(1){left:2px;top:72px}.k2 .s:nth-child(2){left:48px;top:30px;animation-delay:.7s}.k2 .s:nth-child(3){left:94px;top:14px;animation-delay:1.4s}.k2 .s:nth-child(4){left:140px;top:30px;animation-delay:2.1s}.k2 .s:nth-child(5){left:186px;top:72px;animation-delay:2.8s}
+@keyframes lit2{0%,20%{background:var(--pink);color:#fff;transform:scale(1.12)}20.01%,100%{background:var(--paper);color:rgba(24,32,61,.45);transform:none}}
+.k2 .ph2{position:absolute;width:18px;height:30px;border-radius:5px;background:var(--ink);border:2px solid #fff;box-shadow:2px 2px 0 var(--yellow);animation:hop2 3.5s ease-in-out infinite}
+@keyframes hop2{0%,15%{left:14px;top:40px}20%,35%{left:60px;top:-2px}40%,55%{left:106px;top:-18px}60%,75%{left:152px;top:-2px}80%,95%{left:198px;top:40px}100%{left:14px;top:40px}}
+.k2i{position:relative;width:96px;height:96px}
+.k2i .s{position:absolute;width:20px;height:20px;border-radius:50%;border:2px solid var(--ink);background:var(--paper)}
+.k2i .s.on{background:var(--pink)}
+.k2i .ph2{position:absolute;left:38px;top:40px;width:20px;height:32px;border-radius:5px;background:var(--ink);border:2px solid #fff;box-shadow:2px 2px 0 var(--yellow);transform:rotate(-8deg)}
+.i2{font:700 15px/1.75 var(--f-body);color:var(--ink);display:flex;flex-direction:column;gap:6px}
+.i2 span{display:flex;gap:8px}.i2 em{flex:none;font:12px/22px var(--f-display);font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;text-align:center}
+
+/* ===== 03 Hanko ===== */
+.k3{width:130px;height:130px;border-radius:50%;border:5px solid var(--pink);outline:2px solid var(--pink);outline-offset:-12px;display:grid;place-items:center;color:var(--pink);font:30px/1 var(--f-display);text-align:center;transform:rotate(-8deg);animation:slam3 3.6s cubic-bezier(.2,1.4,.4,1) infinite both;background:rgba(255,255,255,.35)}
+.k3 span{display:block;line-height:1.05}
+@keyframes slam3{0%{transform:scale(2.4) rotate(-20deg);opacity:0}10%{transform:scale(.94) rotate(-8deg);opacity:1}14%,86%{transform:scale(1) rotate(-8deg);opacity:1}95%,100%{opacity:0;transform:scale(1) rotate(-8deg)}}
+.k3i{width:74px;height:74px;border-radius:50%;border:4px solid var(--pink);outline:1.5px solid var(--pink);outline-offset:-8px;display:grid;place-items:center;color:var(--pink);font:17px/1.05 var(--f-display);text-align:center;transform:rotate(-8deg)}
+.i3{font:700 15px/30px "BIZ UDPGothic",var(--f-body);color:var(--ink);background-image:linear-gradient(transparent 29px,rgba(46,91,216,.25) 29px);background-size:100% 30px;padding-left:12px;border-left:2px solid var(--pink)}
+
+/* ===== 04 Misprint ===== */
+.k4{font:38px/1 var(--f-display);color:var(--ink);letter-spacing:-.02em;animation:reg4 3.6s ease-out infinite}
+@keyframes reg4{0%{text-shadow:-14px -8px 0 var(--blue),14px 10px 0 var(--yellow);opacity:.3}22%,82%{text-shadow:-3px -2px 0 var(--blue),3px 3px 0 var(--yellow);opacity:1}96%,100%{text-shadow:-14px -8px 0 var(--blue),14px 10px 0 var(--yellow);opacity:0}}
+.k4i{font:64px/1 var(--f-display);color:var(--ink);text-shadow:-4px -3px 0 var(--blue),4px 4px 0 var(--yellow)}
+.i4{font:600 15px/1.8 "Murecho",var(--f-body);color:var(--ink)}
+.i4 mark{background:linear-gradient(transparent 55%,var(--yellow) 55%);color:inherit}
+
+/* ===== 05 Megaphone ===== */
+.k5{position:relative;font:34px/1 var(--f-display);color:var(--pink);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;animation:shake5 3.6s infinite}
+.k5::before,.k5::after{content:"";position:absolute;top:50%;width:22px;height:34px;transform:translateY(-50%);background:repeating-linear-gradient(var(--ink) 0 4px,transparent 4px 15px);animation:blast5 .6s ease-out infinite}
+.k5::before{left:-34px;transform-origin:right}.k5::after{right:-34px;transform-origin:left}
+@keyframes blast5{0%{opacity:0;transform:translateY(-50%) scaleX(.2)}40%{opacity:1}100%{opacity:0;transform:translateY(-50%) scaleX(1.2)}}
+@keyframes shake5{0%,6%{transform:scale(.2)}10%{transform:scale(1.15)}14%{transform:rotate(-3deg)}18%{transform:rotate(3deg)}22%,100%{transform:none}}
+.k5i{position:relative;font:40px/1 var(--f-display);color:var(--pink);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
+.k5i::after{content:"";position:absolute;right:-18px;top:6px;width:12px;height:28px;background:repeating-linear-gradient(var(--ink) 0 3px,transparent 3px 10px)}
+.i5{font:800 15px/1.75 "M PLUS Rounded 1c",var(--f-body);color:var(--ink);border-left:5px solid var(--pink);padding-left:12px}
+
+/* ===== 06 Dice ===== */
+.k6{display:flex;gap:6px}
+.k6 b{width:40px;height:40px;border-radius:9px;background:#fff;border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);display:grid;place-items:center;font:22px var(--f-display);color:var(--ink);animation:roll6 3.6s cubic-bezier(.3,1.3,.5,1) infinite both}
+.k6 b:nth-child(2){animation-delay:.12s;background:var(--yellow)}.k6 b:nth-child(3){animation-delay:.24s;background:var(--blue);color:#fff}.k6 b:nth-child(4){animation-delay:.36s}.k6 b:nth-child(5){animation-delay:.48s;background:var(--pink);color:#fff}
+@keyframes roll6{0%{transform:translateY(-60px) rotate(-260deg);opacity:0}14%,86%{transform:none;opacity:1}96%,100%{opacity:0}}
+.k6i{width:66px;height:66px;border-radius:16px;background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);display:grid;place-items:center;font:38px var(--f-display);color:var(--pink);transform:rotate(-10deg)}
+.i6{font:15px/1.8 "RocknRoll One",var(--f-body);color:var(--ink)}
+
+/* ===== 07 Cards ===== */
+.k7{position:relative;width:200px;height:110px}
+.k7 b{position:absolute;left:80px;top:10px;width:44px;height:64px;border-radius:7px;background:#fff;border:2px solid var(--ink);display:grid;place-items:center;font:22px var(--f-display);color:var(--ink);transform-origin:50% 140%;animation:fan7 3.6s cubic-bezier(.3,1.3,.5,1) infinite both}
+.k7 b:nth-child(1){--r:-36deg}.k7 b:nth-child(2){--r:-18deg;animation-delay:.1s;color:var(--blue)}.k7 b:nth-child(3){--r:0deg;animation-delay:.2s}.k7 b:nth-child(4){--r:18deg;animation-delay:.3s;color:var(--blue)}.k7 b:nth-child(5){--r:36deg;animation-delay:.4s;background:var(--pink);color:#fff}
+@keyframes fan7{0%{transform:rotate(0) translateY(40px);opacity:0}14%,86%{transform:rotate(var(--r));opacity:1}96%,100%{opacity:0;transform:rotate(0)}}
+.k7i{position:relative;width:96px;height:96px}
+.k7i b{position:absolute;left:31px;top:18px;width:34px;height:50px;border-radius:6px;background:#fff;border:2px solid var(--ink);display:grid;place-items:center;font:20px var(--f-display);transform-origin:50% 150%}
+.i7{font:500 15px/1.8 var(--f-body);color:var(--ink)}
+.i7 strong{font-weight:900}
+.i7 span{display:block;padding-left:20px;position:relative}.i7 span::before{content:"♠";position:absolute;left:0;color:var(--pink)}
+
+/* ===== 08 Stickers ===== */
+.k8{display:flex;gap:2px}
+.k8 b{font:38px/1 var(--f-display);color:var(--blue);-webkit-text-stroke:8px #fff;paint-order:stroke fill;filter:drop-shadow(2px 3px 0 rgba(24,32,61,.35));animation:slap8 3.6s cubic-bezier(.3,1.6,.5,1) infinite both}
+.k8 b:nth-child(1){--r:-8deg}.k8 b:nth-child(2){--r:6deg;color:var(--pink);animation-delay:.12s}.k8 b:nth-child(3){--r:-5deg;animation-delay:.24s}.k8 b:nth-child(4){--r:8deg;color:var(--pink);animation-delay:.36s}.k8 b:nth-child(5){--r:-4deg;color:var(--yellow);animation-delay:.48s}
+@keyframes slap8{0%{transform:scale(1.8) rotate(0);opacity:0}10%,86%{transform:scale(1) rotate(var(--r));opacity:1}96%,100%{opacity:0}}
+.k8i{font:60px/1 var(--f-display);color:var(--pink);-webkit-text-stroke:12px #fff;paint-order:stroke fill;filter:drop-shadow(3px 4px 0 rgba(24,32,61,.3));transform:rotate(-8deg)}
+.i8{font:700 15px/1.75 "Zen Maru Gothic",var(--f-body);color:var(--ink)}
+.card.c8{border:2.5px dashed var(--ink);box-shadow:none;transform:rotate(-1deg)}
+
+/* ===== 09 Neon ===== */
+.scr.night{background:#141A38}
+.k9{font:38px/1 var(--f-display);color:#FFE3EC;text-shadow:0 0 6px var(--pink),0 0 16px var(--pink),0 0 32px var(--pink);animation:flick9 3.6s infinite}
+.k9 span{color:#FFF6CC;text-shadow:0 0 6px var(--yellow),0 0 16px var(--yellow),0 0 30px var(--yellow)}
+@keyframes flick9{0%,8%{opacity:.1}9%{opacity:1}11%{opacity:.2}13%,86%{opacity:1}94%,100%{opacity:.1}}
+.night .tl{color:#FFE3EC!important}
+.night .tiles i{border-color:#FFE3EC;box-shadow:none}
+.k9i{font:34px/1.05 var(--f-display);color:#FFE3EC;text-align:center;text-shadow:0 0 5px var(--pink),0 0 14px var(--pink)}
+.i9{font:700 15px/1.8 "M PLUS Rounded 1c",var(--f-body);color:#FFF1F5}
+.card.c9{background:#141A38;border-color:var(--pink);box-shadow:0 0 0 1px var(--pink),0 0 18px rgba(240,67,106,.5)}
+
+/* ===== 10 Manga SFX ===== */
+.k10w{position:relative;width:220px;height:130px;display:grid;place-items:center}
+.k10w::before{content:"";position:absolute;inset:-30px;background:repeating-conic-gradient(var(--ink) 0 2deg,transparent 2deg 12deg);-webkit-mask:radial-gradient(circle,transparent 40%,#000 41%);mask:radial-gradient(circle,transparent 40%,#000 41%);opacity:.5;animation:lines10 3.6s infinite}
+@keyframes lines10{0%,6%{opacity:0;transform:scale(.6)}12%,86%{opacity:.5;transform:none}96%,100%{opacity:0}}
+.k10{position:relative;font:38px/1 "Reggae One",var(--f-display);color:var(--yellow);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;transform:skewX(-10deg) rotate(-6deg);animation:hit10 3.6s cubic-bezier(.2,1.6,.4,1) infinite both}
+@keyframes hit10{0%{transform:skewX(-10deg) rotate(-6deg) scale(3);opacity:0}9%,86%{transform:skewX(-10deg) rotate(-6deg) scale(1);opacity:1}96%,100%{opacity:0}}
+.k10i{position:relative;width:96px;height:96px;display:grid;place-items:center;background:repeating-conic-gradient(var(--ink) 0 3deg,#fff 3deg 15deg)}
+.k10i::before{content:"";position:absolute;width:58px;height:58px;border-radius:50%;background:#fff}
+.k10i span{position:relative;font:44px/1 "Reggae One",var(--f-display);color:var(--pink);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;transform:rotate(-8deg)}
+.i10{font:800 15px/1.75 "Murecho",var(--f-body);color:var(--ink)}
+.card.c10{border:3px solid var(--ink);border-radius:2px;box-shadow:5px 5px 0 var(--ink)}
+
+/* ===== 11 Circle of friends ===== */
+.k11{display:flex;flex-direction:column;align-items:center;gap:6px}
+.k11 .fs{display:flex;gap:5px;align-items:flex-end}
+.face{position:relative;width:34px;height:34px;border-radius:50%;border:2.5px solid var(--ink);animation:wave11 1.6s ease-in-out infinite}
+.face::before{content:"";position:absolute;left:8px;top:11px;width:4px;height:5px;border-radius:2px;background:var(--ink);box-shadow:10px 0 0 var(--ink)}
+.face::after{content:"";position:absolute;left:9px;top:18px;width:11px;height:6px;border:2.5px solid var(--ink);border-top:0;border-radius:0 0 8px 8px}
+.k11 .face:nth-child(2){animation-delay:.12s}.k11 .face:nth-child(3){animation-delay:.24s}.k11 .face:nth-child(4){animation-delay:.36s}.k11 .face:nth-child(5){animation-delay:.48s}
+@keyframes wave11{0%,60%,100%{transform:none}30%{transform:translateY(-14px)}}
+.k11 .w{font:900 34px/1 "Zen Maru Gothic",var(--f-body);color:var(--ink)}
+.k11i{display:flex;gap:2px;align-items:flex-end}
+.k11i .face{animation:none;width:28px;height:28px;border-width:2px}
+.k11i .face::before{left:6px;top:8px;width:3px;height:4px;box-shadow:8px 0 0 var(--ink)}
+.k11i .face::after{left:7px;top:14px;width:9px;height:5px;border-width:2px}
+.i11{font:500 15.5px/1.85 "Kiwi Maru",var(--f-body);color:var(--ink)}
+
+/* ===== 12 Confetti ===== */
+.k12w{position:relative;width:220px;height:120px;display:grid;place-items:center}
+.k12{font:36px/1 "Mochiy Pop One",var(--f-display);color:var(--blue);animation:popIn 3.6s cubic-bezier(.3,1.5,.5,1) infinite both;animation-delay:.25s}
+.k12w i{position:absolute;left:50%;top:50%;width:8px;height:12px;border-radius:2px;animation:burst12 3.6s ease-out infinite}
+@keyframes burst12{0%{transform:translate(-50%,-50%) scale(0);opacity:1}35%{transform:translate(var(--x),var(--y)) rotate(400deg);opacity:1}55%,100%{transform:translate(var(--x),calc(var(--y) + 40px)) rotate(600deg);opacity:0}}
+.k12i{position:relative;width:96px;height:96px;display:grid;place-items:center;font:46px/1 "Mochiy Pop One",var(--f-display);color:var(--blue)}
+.k12i i{position:absolute;width:8px;height:12px;border-radius:2px}
+.i12{font:900 15px/1.9 "Zen Maru Gothic",var(--f-body);color:var(--ink)}
+.i12 u{text-decoration:none;padding:1px 7px;border-radius:99px;color:#fff;background:var(--blue)}
+.i12 u.p{background:var(--pink)}
+
+/* ===== 13 Chat thread ===== */
+.k13{display:flex;flex-direction:column;gap:6px;width:190px}
+.k13 .m{align-self:flex-start;font:26px/1 var(--f-display);padding:9px 15px;border-radius:20px 20px 20px 6px;background:var(--blue);color:#fff;animation:msg13 3.6s cubic-bezier(.3,1.4,.5,1) infinite both}
+.k13 .m.r{align-self:flex-end;border-radius:20px 20px 6px 20px;background:var(--yellow);color:var(--ink);animation-delay:.6s}
+.k13 .t{align-self:flex-start;display:flex;gap:4px;padding:10px 14px;border-radius:20px;background:#fff;border:2px solid var(--ink);animation:typing13 3.6s infinite}
+.k13 .t i{width:7px;height:7px;border-radius:50%;background:var(--ink);animation:dot13 .6s infinite alternate}
+.k13 .t i:nth-child(2){animation-delay:.2s}.k13 .t i:nth-child(3){animation-delay:.4s}
+@keyframes dot13{to{opacity:.2}}
+@keyframes typing13{0%,12%{opacity:1}14%,100%{opacity:0;height:0;padding:0;border-width:0}}
+@keyframes msg13{0%,12%{transform:scale(0);opacity:0}20%,86%{transform:none;opacity:1}96%,100%{opacity:0}}
+.k13i{width:72px;height:52px;border-radius:26px 26px 26px 8px;background:var(--blue);display:flex;align-items:center;justify-content:center;gap:6px}
+.k13i i{width:10px;height:10px;border-radius:50%;background:#fff}
+.i13{display:flex;flex-direction:column;gap:6px;font:700 14.5px/1.6 "M PLUS Rounded 1c",var(--f-body);color:var(--ink)}
+.i13 span{align-self:flex-start;background:var(--paper);border-radius:14px 14px 14px 4px;padding:6px 12px}
+
+/* ===== 14 Jelly ===== */
+.k14{display:flex}
+.k14 b{font:40px/1 "Potta One",var(--f-display);color:var(--pink);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;transform-origin:50% 100%;animation:jelly14 1.8s ease-in-out infinite}
+.k14 b:nth-child(2){animation-delay:.12s;color:var(--blue)}.k14 b:nth-child(3){animation-delay:.24s}.k14 b:nth-child(4){animation-delay:.36s;color:var(--blue)}.k14 b:nth-child(5){animation-delay:.48s;color:var(--yellow)}
+@keyframes jelly14{0%,50%,100%{transform:none}10%{transform:scale(1.25,.75)}22%{transform:scale(.85,1.2) translateY(-12px)}34%{transform:scale(1.08,.94)}}
+.k14i{font:64px/1 "Potta One",var(--f-display);color:var(--pink);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
+.i14{font:13.5px/1.9 "Mochiy Pop One",var(--f-body);color:var(--ink)}
+
+/* ===== 15 Pixel ===== */
+.k15{position:relative;font:30px/1 "DotGothic16",monospace;color:var(--ink);background:var(--yellow);padding:12px 16px;box-shadow:0 -4px 0 var(--ink),0 4px 0 var(--ink),-4px 0 0 var(--ink),4px 0 0 var(--ink),8px 8px 0 var(--blue);animation:blink15 3.6s steps(1) infinite}
+@keyframes blink15{0%{opacity:0}10%,86%{opacity:1}92%{opacity:0}96%{opacity:1}100%{opacity:0}}
+.k15b{width:120px;height:12px;border:3px solid var(--ink);padding:2px;margin-top:14px}
+.k15b i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--pink) 0 8px,transparent 8px 10px);animation:load15 3.6s steps(11) infinite}
+@keyframes load15{0%{width:0}80%,100%{width:100%}}
+.home .k15b{display:none}
+.k15i{font:44px/1 "DotGothic16",monospace;color:var(--ink);background:var(--yellow);padding:6px 10px;box-shadow:0 -3px 0 var(--ink),0 3px 0 var(--ink),-3px 0 0 var(--ink),3px 0 0 var(--ink),5px 5px 0 var(--blue)}
+.i15{font:15px/1.8 "DotGothic16",monospace;color:var(--ink)}
+.card.c15{border-radius:0;box-shadow:6px 6px 0 var(--blue)}
+
+/* ===== 16 Stadium wave ===== */
+.k16{display:flex;align-items:flex-end;height:80px}
+.k16 b{font:42px/1 var(--f-display);color:var(--ink);animation:wave16 2s cubic-bezier(.3,1.4,.5,1) infinite}
+.k16 b:nth-child(2){animation-delay:.1s}.k16 b:nth-child(3){animation-delay:.2s}.k16 b:nth-child(4){animation-delay:.3s}.k16 b:nth-child(5){animation-delay:.4s;--h:-30px}
+@keyframes wave16{0%,45%,100%{transform:none;color:var(--ink)}15%{transform:translateY(var(--h,-18px));color:var(--pink)}25%{color:var(--blue)}}
+.k16i{font:40px/.95 var(--f-display);color:var(--ink);text-align:center}
+.k16i span{color:var(--pink)}
+.i16{font:700 15px/1.8 var(--f-body);color:var(--ink)}
+.i16 b{color:var(--blue);font-weight:900}
+
+/* ===== 17 Masking tape ===== */
+.k17{display:flex;flex-direction:column;align-items:center;gap:2px}
+.k17 span{font:30px/1 var(--f-display);color:var(--ink);padding:8px 16px;background:rgba(255,210,63,.85);clip-path:polygon(2% 0,98% 4%,100% 50%,97% 100%,3% 96%,0 50%);animation:tape17 3.6s cubic-bezier(.3,1.4,.5,1) infinite both}
+.k17 span:nth-child(1){--r:-4deg}.k17 span:nth-child(2){--r:3deg;background:rgba(46,91,216,.85);color:#fff;animation-delay:.25s}
+@keyframes tape17{0%{transform:translateX(-120px) rotate(var(--r));opacity:0}12%,86%{transform:rotate(var(--r));opacity:1}96%,100%{opacity:0}}
+.k17i{display:flex;flex-direction:column;gap:2px;align-items:center}
+.k17i span{font:22px/1 var(--f-display);padding:6px 9px;background:rgba(255,210,63,.9);transform:rotate(-5deg);clip-path:polygon(3% 0,97% 5%,100% 50%,96% 100%,4% 95%,0 50%)}
+.k17i span+span{background:rgba(46,91,216,.9);color:#fff;transform:rotate(4deg)}
+.i17{font:600 16px/1.8 "Klee One",var(--f-body);color:var(--ink)}
+
+/* ===== 18 Ticket ===== */
+.k18{position:relative;display:flex;align-items:center;gap:0;animation:print18 3.6s ease-out infinite both;clip-path:inset(0 0 0 0)}
+.k18 .main{font:30px/1 var(--f-display);color:#fff;background:var(--pink);padding:16px 18px;border-radius:10px 0 0 10px}
+.k18 .stub{font:12px/1.2 var(--f-display);color:var(--ink);background:var(--yellow);padding:12px 10px;border-radius:0 10px 10px 0;border-left:3px dashed var(--ink);writing-mode:vertical-rl;height:62px;display:grid;place-items:center}
+@keyframes print18{0%{transform:translateY(40px);clip-path:inset(0 0 100% 0)}20%,86%{transform:none;clip-path:inset(0 0 0 0)}96%,100%{transform:translateY(-20px);clip-path:inset(0 0 0 0);opacity:0}}
+.k18i{display:flex;transform:rotate(-12deg)}
+.k18i .main{font:20px/1 var(--f-display);color:#fff;background:var(--pink);padding:12px 8px;border-radius:7px 0 0 7px}
+.k18i .stub{width:16px;background:var(--yellow);border-left:2px dashed var(--ink);border-radius:0 7px 7px 0}
+.i18{font:700 15px/1.6 "BIZ UDPGothic",var(--f-body);color:var(--ink);display:flex;flex-direction:column}
+.i18 span{display:flex;gap:10px;padding:7px 0;border-bottom:2px dashed var(--rule-ink,rgba(24,32,61,.2))}
+.i18 span:last-child{border:0}
+.i18 em{font:13px var(--f-display);font-style:normal;color:var(--pink);flex:none}
+
+/* ===== 19 Big ！ ===== */
+.k19{display:flex;flex-direction:column;align-items:center;gap:8px}
+.k19 .bub{position:relative;width:70px;height:58px;border-radius:24px;background:var(--blue);display:grid;place-items:center;font:40px/1 var(--f-display);color:#fff;animation:bang19 3.6s cubic-bezier(.3,1.5,.5,1) infinite both}
+.k19 .bub::after{content:"";position:absolute;left:16px;bottom:-12px;border:8px solid transparent;border-top:14px solid var(--blue);border-left-width:3px}
+@keyframes bang19{0%{transform:scale(0)}6%{transform:scale(1.2) translateY(-10px)}10%{transform:scale(1)}14%{transform:translateY(-8px)}18%,86%{transform:none}96%,100%{transform:scale(0)}}
+.k19 .w{font:32px/1 var(--f-display);color:var(--ink);animation:fadeLoop 3.6s infinite both;animation-delay:.2s}
+.k19i{position:relative;width:62px;height:52px;border-radius:22px;background:var(--blue);display:grid;place-items:center;font:36px/1 var(--f-display);color:#fff}
+.k19i::after{content:"";position:absolute;left:14px;bottom:-11px;border:7px solid transparent;border-top:13px solid var(--blue);border-left-width:3px}
+.i19 b{display:block;font:900 16.5px/1.5 var(--f-body);color:var(--ink);margin-bottom:4px}
+.i19 span{display:block;font:500 14.5px/1.75 var(--f-body);color:var(--ink)}
+
+/* ===== 20 Roulette arrow ===== */
+.k20{display:flex;flex-direction:column;align-items:center;gap:8px}
+.k20 .wh{position:relative;width:78px;height:78px;border-radius:50%;border:3px solid var(--ink);background:conic-gradient(var(--pink) 0 72deg,var(--yellow) 0 144deg,var(--blue) 0 216deg,#fff 0 288deg,var(--pink) 0 360deg)}
+.k20 .wh::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:38px;margin:-34px 0 0 -3px;background:var(--ink);border-radius:3px;transform-origin:50% 34px;animation:spin20 3.6s cubic-bezier(.15,.8,.25,1) infinite}
+@keyframes spin20{0%{transform:rotate(0)}45%,100%{transform:rotate(1150deg)}}
+.k20 .w{font:30px/1 var(--f-display);color:var(--ink)}
+.k20i{width:70px;height:70px;border-radius:50%;border:3px solid var(--ink);background:conic-gradient(var(--pink) 0 72deg,var(--yellow) 0 144deg,var(--blue) 0 216deg,#fff 0 288deg,var(--pink) 0 360deg);position:relative}
+.k20i::after{content:"";position:absolute;left:31px;top:6px;width:6px;height:32px;background:var(--ink);border-radius:3px;transform-origin:50% 29px;transform:rotate(40deg)}
+.i20{font:500 15.5px/1.8 "Kiwi Maru",var(--f-body);color:var(--ink)}
+.i20 span{display:block;padding-left:18px;position:relative}.i20 span::before{content:"▶";position:absolute;left:0;font-size:11px;top:3px;color:var(--pink)}
+
+/* current */
+.now .scr .old{display:flex;gap:4px}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>ワイワイ！ アイデンティティ 20案</h1>
+    <p>アイコン・起動画面・ホームのタイトル・説明テキストを、1つのモチーフでそろえた20案です。各行は左から「アイコン → 起動 → ホーム → 説明テキスト（実寸）」。今はアイコンが吹き出し、起動とホームが席の円弧、説明文が細いグレーで、それぞれバラバラに見えているのが違和感の原因です。</p>
+    <div class="legend"><span>アイコン</span><span>起動画面（ループ）</span><span>ホーム上部</span><span>説明テキスト</span></div>
+    <div class="ctrl"><button type="button" id="replay">最初から再生</button><button type="button" id="pause">一時停止</button></div>
+  </header>
+  <div id="list"></div>
+</div>
+
+<script>
+const T = 'お題にスマホを回して、1人ずつこっそり投票。最多得票の人が罰ゲーム。';
+const tiles = '<div class="tiles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>';
+const conf = (n,r)=>Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2, c=['var(--pink)','var(--blue)','var(--yellow)','var(--ink)'][i%4];return `<i style="--x:calc(-50% + ${Math.round(Math.cos(a)*r)}px);--y:calc(-50% + ${Math.round(Math.sin(a)*r*.7)}px);background:${c};animation-delay:${(i%3)*.04}s"></i>`}).join('');
+const confI = n=>Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2, c=['var(--pink)','var(--yellow)','var(--ink)'][i%3];return `<i style="left:${44+Math.cos(a)*34}px;top:${42+Math.sin(a)*34}px;background:${c};transform:rotate(${i*40}deg)"></i>`}).join('');
+const seats = (on)=>[[4,58],[22,30],[38,18],[54,30],[72,58]].map(([x,y],i)=>`<i class="s${i===on?' on':''}" style="left:${x}px;top:${y}px"></i>`).join('');
+
+const S = [
+ {name:'吹き出し', en:'Bubble Pop', why:'今のアイコン（青と黄色の吹き出し）を正解にして、ロゴも起動も同じ2つの吹き出しに。「ワイ」「ワイ！」と会話がはじまる。アイコンとの一致度が一番高い案。',
+  logo:'<div class="k1"><span class="b b1">ワイ</span><span class="b b2">ワイ！</span></div>',
+  icon:'<div class="k1i"><span class="b b1">ワイ</span><span class="b b2">ワイ！</span></div>',
+  info:`<p class="i1">${T}</p>`, font:'Zen Maru Gothic 700・紺'},
+ {name:'スマホをまわす', en:'Pass the Phone（今のロゴを残す）', why:'今のL2ロゴを残し、アイコンと起動画面をそれに合わせる案。5つの席を光が順に回る。変更は最小。',
+  logo:'<div class="k2"><i class="s">ワ</i><i class="s">イ</i><i class="s">ワ</i><i class="s">イ</i><i class="s">！</i><i class="ph2"></i></div>',
+  icon:`<div class="k2i">${seats(2)}<i class="ph2"></i></div>`,
+  info:'<div class="i2"><span><em>1</em>お題にスマホを回して、1人ずつこっそり投票。</span><span><em>2</em>最多得票の人が罰ゲーム。</span></div>', font:'Zen Kaku Gothic New 700・番号つき'},
+ {name:'ハンコ', en:'Hanko Stamp', why:'罰ゲームの「判定」をハンコで。起動でドン！と押され、ホームでは押された跡が残る。和の遊び感。',
+  logo:'<div class="k3"><span>ワイ</span><span>ワイ！</span></div>',
+  icon:'<div class="k3i">ワイ<br>ワイ！</div>',
+  info:`<p class="i3">${T}</p>`, font:'BIZ UDPGothic 700・罫線ノート'},
+ {name:'リソずれ', en:'Riso Misprint', why:'今の紙とインクの世界観をそのままロゴに。青と黄の版ずれがピタッと合って起動完了。全画面のカードの黄色い影ともつながる。',
+  logo:'<div class="k4">ワイワイ！</div>',
+  icon:'<div class="k4i">ワ</div>',
+  info:'<p class="i4">お題にスマホを回して、<mark>1人ずつこっそり</mark>投票。<mark>最多得票の人</mark>が罰ゲーム。</p>', font:'Murecho 600・黄色マーカー'},
+ {name:'メガホン', en:'Shout', why:'「ワイワイ」は声。文字が叫び、左右に音の線が飛ぶ。にぎやかさを一番ストレートに出す案。',
+  logo:'<div class="k5">ワイワイ！</div>',
+  icon:'<div class="k5i">ワ！</div>',
+  info:`<p class="i5">${T}</p>`, font:'M PLUS Rounded 1c 800・ピンクの縦線'},
+ {name:'サイコロ', en:'Dice', why:'文字をサイコロに。起動で転がってきて整列。チンチロとも、ゲーム集らしさともつながる。',
+  logo:'<div class="k6"><b>ワ</b><b>イ</b><b>ワ</b><b>イ</b><b>！</b></div>',
+  icon:'<div class="k6i">ワ</div>',
+  info:`<p class="i6">${T}</p>`, font:'RocknRoll One'},
+ {name:'トランプ', en:'Card Fan', why:'5枚のカードが扇に開いてロゴになる。ハイ&ロー、キングカードのカードと同じ見た目でアプリ全体がつながる。',
+  logo:'<div class="k7"><b>ワ</b><b>イ</b><b>ワ</b><b>イ</b><b>！</b></div>',
+  icon:'<div class="k7i"><b style="transform:rotate(-24deg)">ワ</b><b style="transform:rotate(0)">イ</b><b style="transform:rotate(24deg);background:var(--pink);color:#fff">！</b></div>',
+  info:'<div class="i7"><span><strong>お題にスマホを回して</strong>、1人ずつこっそり投票。</span><span><strong>最多得票の人</strong>が罰ゲーム。</span></div>', font:'Zen Kaku Gothic New 900/500・♠箇条書き'},
+ {name:'ステッカー', en:'Sticker Sheet', why:'文字が白フチのステッカーになってペタペタ貼られる。スマホケースに貼りたくなる、友だち同士のノリ。',
+  logo:'<div class="k8"><b>ワ</b><b>イ</b><b>ワ</b><b>イ</b><b>！</b></div>',
+  icon:'<div class="k8i">ワ</div>',
+  info:`<p class="i8">${T}</p>`, font:'Zen Maru Gothic 700・点線ステッカー', card:'c8'},
+ {name:'ネオン', en:'Night Neon', why:'夜の集まり向けに、アプリ全体を紺の夜モードに。ネオンがチカッと点灯して起動。暗い部屋でもまぶしくない。（全画面の配色変更が必要な大きな案）',
+  logo:'<div class="k9">ワイワイ<span>！</span></div>',
+  icon:'<div class="k9i">ワイ<br>ワイ！</div>', iconBg:'#141A38', night:true,
+  info:`<p class="i9">${T}</p>`, font:'M PLUS Rounded 1c 700・白文字', card:'c9'},
+ {name:'マンガ擬音', en:'Manga SFX', why:'ロゴをマンガの効果音「ワイワイ！」として描く。集中線とドン！の着地。結果発表の演出とも相性がいい。',
+  logo:'<div class="k10w"><div class="k10">ワイワイ！</div></div>',
+  icon:'<div class="k10i"><span>！</span></div>', iconBg:'#fff',
+  info:`<p class="i10">${T}</p>`, font:'Murecho 800・マンガのコマ枠', card:'c10'},
+ {name:'みんなの顔', en:'Circle of Friends', why:'5人の丸い顔が順番にピョンと跳ねる「ウェーブ」。人数で遊ぶアプリだと一目で分かる、やさしい案。',
+  logo:'<div class="k11"><div class="fs"><i class="face" style="background:var(--blue)"></i><i class="face" style="background:var(--yellow)"></i><i class="face" style="background:var(--pink)"></i><i class="face" style="background:#fff"></i><i class="face" style="background:var(--blue)"></i></div><div class="w">ワイワイ！</div></div>',
+  icon:'<div class="k11i"><i class="face" style="background:var(--blue)"></i><i class="face" style="background:var(--yellow);transform:translateY(-10px)"></i><i class="face" style="background:var(--pink)"></i></div>',
+  info:`<p class="i11">${T}</p>`, font:'Kiwi Maru 500'},
+ {name:'紙ふぶき', en:'Confetti Burst', why:'起動の瞬間に紙ふぶきがはじけてロゴが出る。今の罰ゲーム発表の紙ふぶきと同じ部品で、アプリの「お祝い」の合図を統一。',
+  logo:`<div class="k12w">${conf(14,95)}<div class="k12">ワイワイ！</div></div>`,
+  icon:`<div class="k12i">${confI(10)}！</div>`,
+  info:'<p class="i12">お題にスマホを回して、<u>1人ずつこっそり</u>投票。<u class="p">最多得票</u>の人が罰ゲーム。</p>', font:'Zen Maru Gothic 900・色チップ'},
+ {name:'チャット', en:'Chat Thread', why:'「…」と入力中のあとに「ワイ」「ワイ！」と返信が届く。起動＝会話がはじまる瞬間。アイコンは入力中の吹き出し。',
+  logo:'<div class="k13"><div class="t"><i></i><i></i><i></i></div><div class="m">ワイ</div><div class="m r">ワイ！</div></div>',
+  icon:'<div class="k13i"><i></i><i></i><i></i></div>',
+  info:'<div class="i13"><span>お題にスマホを回して、</span><span>1人ずつこっそり投票。</span><span>最多得票の人が罰ゲーム。</span></div>', font:'M PLUS Rounded 1c 700・吹き出し行'},
+ {name:'ぷるぷる', en:'Jelly Letters', why:'太い丸文字がぷるんと弾む。子どもっぽくなりすぎない範囲で一番かわいい案。',
+  logo:'<div class="k14"><b>ワ</b><b>イ</b><b>ワ</b><b>イ</b><b>！</b></div>',
+  icon:'<div class="k14i">ワ</div>',
+  info:`<p class="i14">${T}</p>`, font:'Mochiy Pop One'},
+ {name:'ドット', en:'Pixel Party', why:'レトロゲーム風。起動でドットのゲージがたまってロゴ点灯。「ゲーム集」らしさが強い。',
+  logo:'<div style="display:flex;flex-direction:column;align-items:center"><div class="k15">ワイワイ！</div><div class="k15b"><i></i></div></div>',
+  icon:'<div class="k15i">ワ!</div>',
+  info:`<p class="i15">${T}</p>`, font:'DotGothic16・角ばったカード', card:'c15'},
+ {name:'ウェーブ', en:'Stadium Wave', why:'今の太い文字のまま、文字が順番に跳ねて色が変わるウェーブ。最後の「！」が一番高く跳ぶ。今のデザインからの移行が楽。',
+  logo:'<div class="k16"><b>ワ</b><b>イ</b><b>ワ</b><b>イ</b><b>！</b></div>',
+  icon:'<div class="k16i">ワイ<br>ワイ<span>！</span></div>',
+  info:'<p class="i16">お題にスマホを回して、<b>1人ずつこっそり</b>投票。<b>最多得票の人</b>が罰ゲーム。</p>', font:'Zen Kaku Gothic New 700・青の強調'},
+ {name:'マスキングテープ', en:'Tape Label', why:'ロゴを手でちぎったテープに。起動でピッと貼られる。説明文は手書き風で、友だちのメモのような温度感。',
+  logo:'<div class="k17"><span>ワイ</span><span>ワイ！</span></div>',
+  icon:'<div class="k17i"><span>ワイ</span><span>ワイ！</span></div>',
+  info:`<p class="i17">${T}</p>`, font:'Klee One 600（手書き風）'},
+ {name:'チケット', en:'Party Ticket', why:'ロゴがチケットとして印刷されて出てくる。「入場」して遊ぶ感覚。説明は番号つきの行で読みやすい。',
+  logo:'<div class="k18"><div class="main">ワイワイ！</div><div class="stub">8 GAMES</div></div>',
+  icon:'<div class="k18i"><div class="main">ワイ!</div><div class="stub"></div></div>',
+  info:'<div class="i18"><span><em>01</em>お題にスマホを回して、1人ずつこっそり投票。</span><span><em>02</em>最多得票の人が罰ゲーム。</span></div>', font:'BIZ UDPGothic 700・番号行'},
+ {name:'ビッグ！', en:'One Big Mark', why:'マークは吹き出しの「！」1つだけ。アイコン・起動・ホームが同じ記号で、一番シンプルで覚えやすい。説明文は太字の要点＋本文の2段。',
+  logo:'<div class="k19"><div class="bub">！</div><div class="w">ワイワイ</div></div>',
+  icon:'<div class="k19i">！</div>',
+  info:'<div class="i19"><b>こっそり投票、最多得票が罰ゲーム。</b><span>お題にスマホを回して、1人ずつ投票します。</span></div>', font:'Zen Kaku Gothic New 900＋500・2段'},
+ {name:'ルーレット', en:'Spinner', why:'矢印がくるくる回って止まる。「誰になる？」のドキドキがアプリの顔。起動のたびに違う色で止まる演出も可能。',
+  logo:'<div class="k20"><div class="wh"></div><div class="w">ワイワイ！</div></div>',
+  icon:'<div class="k20i"></div>',
+  info:'<div class="i20"><span>お題にスマホを回して、1人ずつこっそり投票。</span><span>最多得票の人が罰ゲーム。</span></div>', font:'Kiwi Maru 500・▶箇条書き'},
+];
+
+const list = document.getElementById('list');
+const now = `<section class="sys"><h2><span class="n">00</span>いまの状態 <small>比較用</small></h2>
+ <p class="why">アイコンは吹き出し、起動とホームは席の円弧、説明文は細いグレー。3つの記号が別々なのでまとまりがない。</p>
+ <div class="row">
+  <div class="pan"><b>ICON</b><div class="icon dots"><div class="k1i"><span class="b b1" style="font-size:22px">!</span><span class="b b2" style="font-size:22px">?</span></div></div><i>今のアイコン</i></div>
+  <div class="pan"><b>BOOT</b><div class="ph"><div class="scr dots boot"><div class="fit"><div class="stage">${S[1].logo}</div></div><div class="tl" style="font-weight:400;color:#4B5275;letter-spacing:.1em">みんなで遊べるパーティーゲーム集</div></div></div></div>
+  <div class="pan"><b>HOME</b><div class="ph"><div class="scr dots home"><div class="fit"><div class="stage">${S[1].logo}</div></div>${tiles}</div></div></div>
+  <div class="pan infoP"><b>INFO</b><div class="card"><span class="lab">ルール</span><p class="old-dim">${T}</p></div><p class="spec">いま：Zen Kaku Gothic New 400・グレー #4B5275（細くて読みにくい）</p></div>
+ </div></section>`;
+list.innerHTML = now + S.map((s,i)=>`<section class="sys anim" id="s${i+1}">
+ <h2><span class="n">${String(i+1).padStart(2,'0')}</span>${s.name} <small>${s.en}</small></h2>
+ <p class="why">${s.why}</p>
+ <div class="row">
+  <div class="pan"><b>ICON</b><div class="icon ${s.iconBg?'':'dots'}" style="${s.iconBg?`background:${s.iconBg}`:''}">${s.icon}</div><i>ホーム画面</i></div>
+  <div class="pan"><b>BOOT</b><div class="ph"><div class="scr ${s.night?'night':'dots'} boot"><div class="fit"><div class="stage">${s.logo}</div></div><div class="tl">みんなで遊べるパーティーゲーム集</div></div></div></div>
+  <div class="pan"><b>HOME</b><div class="ph"><div class="scr ${s.night?'night':'dots'} home"><div class="fit"><div class="stage">${s.logo}</div></div><div class="tl">みんなで遊べるパーティーゲーム集</div>${tiles}</div></div></div>
+  <div class="pan infoP"><b>INFO</b><div class="card ${s.card||''}"><span class="lab">ルール</span>${s.info}</div><p class="spec">説明テキスト：${s.font}</p></div>
+ </div></section>`).join('');
+
+document.getElementById('replay').onclick = ()=>{ list.querySelectorAll('section').forEach(sec=>{const h=sec.innerHTML;sec.innerHTML='';void sec.offsetWidth;sec.innerHTML=h;}); list.classList.remove('paused'); document.getElementById('pause').textContent='一時停止'; };
+document.getElementById('pause').onclick = (e)=>{ const p=list.classList.toggle('paused'); e.target.textContent=p?'再生':'一時停止'; };
+</script>
