@@ -25,7 +25,7 @@ historical.
   `src/components/reveal.tsx`), game fixes, PR #25 phone-in-the-middle turns + 2-player 英語禁止/意思疎通.
   **Store screenshots replaced on the 1.0.5 listing** (6 dice panels, 6.5″ + new 6.9″ set). Web-verified only.
   **v1.0.3 build 24 is live.**
-  **Next:** wait for review (keep Supabase awake) → release → search-rank re-check → search-rank re-check → 5–10 ratings → 広告診断 fill → ¥300 purchase.
+  **Next:** wait for review (keep Supabase awake) → release → search-rank re-check → 5–10 ratings → 広告診断 fill → ¥300 purchase.
   Web gotcha: Reanimated `entering` Keyframes left elements stuck at position:absolute when a sibling mounted;
   use the shared-value `Stamp`/`Drop`/`DealIn` components in `motion.tsx` instead.
 - **Ads:** wiring OK; pre-launch NO_FILL seen in build 20 広告診断 panel. Recheck on the live build.
