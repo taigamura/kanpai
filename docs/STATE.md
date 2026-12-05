@@ -1,6 +1,6 @@
 # カンパイ！ — Current State (session handoff)
 
-_Last updated 2026-12-05 (1.0.5 build 28 uploaded: dice identity; new store screenshots on ASC)._
+_Last updated 2026-12-05 (1.0.5 build 28 submitted for review)._
 
 **2026-10-02: v1.0 (build 16) was REJECTED under Guideline 4.3(b)** ("primarily a drinking game
 app… facilitates games that encourage users to drink"; reviewed on iPad Air 11″ M3 in iPhone-compat
@@ -17,14 +17,15 @@ historical.
   bundle, 8 games. **Hard rule: no drinking content anywhere** (code, copy, お題, store metadata,
   visuals), since v1.0 build 16 was rejected under Guideline 4.3(b) as a drinking-game app.
 - **Look:** risograph speech bubbles (pink paper, blue + yellow bubbles drifting slowly, navy ink).
-- **Status (2026-12-05): v1.0.5 build 28 UPLOADED to TestFlight, NOT submitted** (PR #26 dice identity, commit
+- **Status (2026-12-05): v1.0.5 build 28 SUBMITTED, WAITING_FOR_REVIEW** (reviewSubmission `d8d40bcd`; whatsNew rewritten for
+  dice redesign / turns / 2-player). PR #26 dice identity, commit
   `aed60ae`, EAS submission `f1c5467b`; supersedes 27/26). 1.0.5 = bento home, **dice identity** (#06 of
   `design/mockups/identity-20.html`: ワ-die app icon, transparent splash die `assets/splash.png`, `Logo.tsx` dice tumble-in
   + idle re-roll, instruction text `T dim` = RocknRoll One navy), animations A1–A10 (shared reveal/handoff/TurnChip in
   `src/components/reveal.tsx`), game fixes, PR #25 phone-in-the-middle turns + 2-player 英語禁止/意思疎通.
   **Store screenshots replaced on the 1.0.5 listing** (6 dice panels, 6.5″ + new 6.9″ set). Web-verified only.
   **v1.0.3 build 24 is live.**
-  **Next:** test build 28 on iPhone (dice logo, icon, motion, haptics, Modal blast) → attach build 28 + submit 1.0.5 → search-rank re-check → 5–10 ratings → 広告診断 fill → ¥300 purchase.
+  **Next:** wait for review (keep Supabase awake) → release → search-rank re-check → search-rank re-check → 5–10 ratings → 広告診断 fill → ¥300 purchase.
   Web gotcha: Reanimated `entering` Keyframes left elements stuck at position:absolute when a sibling mounted;
   use the shared-value `Stamp`/`Drop`/`DealIn` components in `motion.tsx` instead.
 - **Ads:** wiring OK; pre-launch NO_FILL seen in build 20 広告診断 panel. Recheck on the live build.
