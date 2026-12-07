@@ -1,6 +1,6 @@
 # カンパイ！ — Current State (session handoff)
 
-_Last updated 2026-12-05 (1.0.5 build 28 submitted for review)._
+_Last updated 2026-12-07 (1.0.5 live; promo reel posted to IG + X)._
 
 **2026-10-02: v1.0 (build 16) was REJECTED under Guideline 4.3(b)** ("primarily a drinking game
 app… facilitates games that encourage users to drink"; reviewed on iPad Air 11″ M3 in iPhone-compat
@@ -17,15 +17,15 @@ historical.
   bundle, 8 games. **Hard rule: no drinking content anywhere** (code, copy, お題, store metadata,
   visuals), since v1.0 build 16 was rejected under Guideline 4.3(b) as a drinking-game app.
 - **Look:** risograph speech bubbles (pink paper, blue + yellow bubbles drifting slowly, navy ink).
-- **Status (2026-12-05): v1.0.5 build 28 SUBMITTED, WAITING_FOR_REVIEW** (reviewSubmission `d8d40bcd`; whatsNew rewritten for
+- **Status (2026-12-07): v1.0.5 build 28 LIVE (READY_FOR_SALE)** (reviewSubmission `d8d40bcd`; whatsNew rewritten for
   dice redesign / turns / 2-player). PR #26 dice identity, commit
   `aed60ae`, EAS submission `f1c5467b`; supersedes 27/26). 1.0.5 = bento home, **dice identity** (#06 of
   `design/mockups/identity-20.html`: ワ-die app icon, transparent splash die `assets/splash.png`, `Logo.tsx` dice tumble-in
   + idle re-roll, instruction text `T dim` = RocknRoll One navy), animations A1–A10 (shared reveal/handoff/TurnChip in
   `src/components/reveal.tsx`), game fixes, PR #25 phone-in-the-middle turns + 2-player 英語禁止/意思疎通.
   **Store screenshots replaced on the 1.0.5 listing** (6 dice panels, 6.5″ + new 6.9″ set). Web-verified only.
-  **v1.0.3 build 24 is live.**
-  **Next:** wait for review (keep Supabase awake) → release → search-rank re-check → 5–10 ratings → 広告診断 fill → ¥300 purchase.
+  **Promo reel posted 2026-12-07** (IG @taigamura + X): measure impact, see "Promo post 2026-12-07" below.
+  **Next:** promo impact check (~12-14 and ~12-21) → search-rank re-check → 5–10 ratings → 広告診断 fill → ¥300 purchase.
   Web gotcha: Reanimated `entering` Keyframes left elements stuck at position:absolute when a sibling mounted;
   use the shared-value `Stamp`/`Drop`/`DealIn` components in `motion.tsx` instead.
 - **Ads:** wiring OK; pre-launch NO_FILL seen in build 20 広告診断 panel. Recheck on the live build.
@@ -38,6 +38,28 @@ historical.
 - **Not done:** Instagram assets in `store-assets/instagram` are still the old beer art.
 - **IP note:** 英語禁止 / 意思疎通 are mechanically カタカナーシ / ito but renamed, with original
   word/theme lists. Never reference those names in UI or ASC metadata.
+
+## Promo post 2026-12-07: impact check (TODO for an agent)
+- **What:** 15.7s 9:16 "game rush" reel (8 games, cuts accelerate, 全8ゲーム slam). Source:
+  `~/dev/explainer-studio` comp `WaiwaiGameRush` (`src/waiwai/`), file `out/waiwai-game-rush-9x16.mp4`.
+  Posted **2026-12-07** (JST) to Instagram **@taigamura** (dev account, few followers; link in bio,
+  caption says プロフのリンクから) and X (App Store link `https://apps.apple.com/jp/app/id6805814337`
+  in the first reply). **Not boosted** (no paid spend). 1.0.5 (dice redesign) went live just before.
+- **Confound:** 1.0.5 release (new icon/screenshots) landed around the same day, so a lift can't be
+  attributed to the post from totals alone. Use source/referrer splits.
+- **How to check (ASC web, App Analytics → Metrics, app 6805814337):** compare **2026-11-23 → 12-06**
+  (baseline, ~0 organic downloads/day) vs **12-07 → 12-20**: Impressions, Product Page Views,
+  First-Time Downloads, Conversion Rate, by day. Then **Sources → Web Referrer** (look for
+  `instagram.com`, `l.instagram.com`, `t.co`, `x.com`) and **App Referrer** (Instagram / X apps).
+  Referrer rows need ≥5 units to show, so "not listed" = under 5, not zero.
+- **API route (not set up yet):** Sales and Trends via `GET /v1/salesReports` (DAILY, SALES, SUMMARY)
+  needs the key's Sales role + the **vendor number** (ASC → Payments and Financial Reports; not
+  recorded anywhere yet, `filter[vendorNumber]` is required). Analytics/referrers via
+  `POST /v1/analyticsReportRequests` (ONGOING) for the app, then fetch "App Store Discovery and
+  Engagement" + "App Downloads" reports; first data arrives ~1-2 days after the request.
+- **Also check:** reel views/likes/saves on IG Insights and X post analytics (user reads these; no API).
+- **Record the result** here and in the vault project page, with a verdict on whether a small paid
+  test (Apple Search Ads ¥3-5k first; IG boost ≤¥2k only if the reel does well organically) is worth it.
 
 ## Post-launch releases + ASO (2026-11-06 → 11-18)
 - **1.0.2 (build 23, PR #21):** primary category Entertainment → **Games** (Board + Card), secondary
