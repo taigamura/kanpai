@@ -40,6 +40,7 @@ historical.
   word/theme lists. Never reference those names in UI or ASC metadata.
 
 ## Promo post 2026-12-07: impact check (TODO for an agent)
+- **Automated: run `/app-trends` (or ask Chief; it runs in Chief's rounds); promo memory = vault `skills/app-trends/promos.jsonl`. The API notes below are superseded: key FM2QG63KF9 has no Sales/Admin (403); analytics come from the signed-in ASC web session (2026-12-08).**
 - **What:** 15.7s 9:16 "game rush" reel (8 games, cuts accelerate, 全8ゲーム slam). Source:
   `~/dev/explainer-studio` comp `WaiwaiGameRush` (`src/waiwai/`), file `out/waiwai-game-rush-9x16.mp4`.
   Posted **2026-12-07** (JST) to Instagram **@taigamura** (dev account, few followers; link in bio,
