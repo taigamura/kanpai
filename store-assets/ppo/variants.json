@@ -1,0 +1,15 @@
+{
+  "fonts": {
+    "headline": "node_modules/@expo-google-fonts/dela-gothic-one/400Regular/DelaGothicOne_400Regular.ttf",
+    "sub": "node_modules/@expo-google-fonts/rocknroll-one/400Regular/RocknRollOne_400Regular.ttf"
+  },
+  "sizes": ["6.7", "6.9"],
+  "src": "store-assets/appstore_{size}/AppStore_{base}.png",
+  "out": "store-assets/ppo/appstore_{size}/{name}.png",
+  "variants": [
+    {"name": "PPO_A_moment_01", "base": "02_penalty",
+     "headline": ["負けたのは、", "[だれだ]？"], "sub": "スマホを回して遊ぶ8つのパーティーゲーム"},
+    {"name": "PPO_B_nosetup_01", "base": "01_home",
+     "headline": ["準備ゼロで、", "[すぐ]遊べる。"], "sub": "アカウント不要・オフラインでもOK"}
+  ]
+}
