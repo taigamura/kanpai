@@ -10,10 +10,21 @@ try {
   StoreReview = null;
 }
 
+// Set by PenaltyReveal when a 罰ゲーム reveal mounts; read + cleared when the game is left.
+let revealSeen = false;
+export function markReveal(): void {
+  revealSeen = true;
+}
+export function resetReveal(): void {
+  revealSeen = false;
+}
+
 /** Call when the user leaves a game. Never prompts mid-play: only on the way back home. */
 export async function recordGameSession(sessionMs: number): Promise<void> {
   const prev = await loadJSON<ReviewState>(KEYS.review, { sessions: 0, lastAsked: null });
-  const { state, ask } = nextReviewState(prev, sessionMs, Date.now());
+  const hadReveal = revealSeen;
+  revealSeen = false;
+  const { state, ask } = nextReviewState(prev, sessionMs, Date.now(), hadReveal);
   if (state !== prev) await saveJSON(KEYS.review, state);
   if (!ask || !StoreReview) return;
   try {
