@@ -1,6 +1,6 @@
 # カンパイ！ — Current State (session handoff)
 
-_Last updated 2026-12-20 (1.0.6 build 29 uploaded)_
+_Last updated 2026-12-20 (1.0.6 build 29 submitted for review)_
 
 **2026-10-02: v1.0 (build 16) was REJECTED under Guideline 4.3(b)** ("primarily a drinking game
 app… facilitates games that encourage users to drink"; reviewed on iPad Air 11″ M3 in iPhone-compat
@@ -24,7 +24,7 @@ historical.
   + idle re-roll, instruction text `T dim` = RocknRoll One navy), animations A1–A10 (shared reveal/handoff/TurnChip in
   `src/components/reveal.tsx`), game fixes, PR #25 phone-in-the-middle turns + 2-player 英語禁止/意思疎通.
   **Store screenshots replaced on the 1.0.5 listing** (6 dice panels, 6.5″ + new 6.9″ set). Web-verified only.
-  **1.0.6 (2026-12-20, PR #27 `bbfac05`): build 29 uploaded (EAS submission `8acfba3b`), not attached or submitted for review.** ASC version 1.0.6 created (whatsNew 細かな改善),
+  **1.0.6 (2026-12-20, PR #27 `bbfac05`): build 29 WAITING_FOR_REVIEW (reviewSubmission `1e9f8012`, EAS `8acfba3b`).** ASC version 1.0.6 created (whatsNew 細かな改善),
   name → 「ワイワイ！罰ゲーム・大人数パーティーゲーム集」 (win back パーティーゲーム集, was #15, now unranked); review prompt
   now asks on leaving the 2nd session that reached a 罰ゲーム reveal (was 3rd 90s+ session). Why: dl fell ~8/wk → ~1/wk, 1 rating.
   **Promo reel posted 2026-12-07** (IG @taigamura + X): measure impact, see "Promo post 2026-12-07" below.
