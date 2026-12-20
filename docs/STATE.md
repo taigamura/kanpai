@@ -61,6 +61,7 @@ historical.
 - **Also check:** reel views/likes/saves on IG Insights and X post analytics (user reads these; no API).
 - **Record the result** here and in the vault project page, with a verdict on whether a small paid
   test (Apple Search Ads ¥3-5k first; IG boost ≤¥2k only if the reel does well organically) is worth it.
+- **Verdict (app-trends 2026-12-17, ASC data through 12-15 UTC):** 7d before vs 7d after, impressions 1012→725, page views 30→27, first-time downloads 7→5; no instagram/t.co/x.com web or app referrers listed (<5). No measurable lift from the organic reel (1.0.5 confound doesn't change that). Per the rule above, no IG boost; an Apple Search Ads test stays the owner's call.
 
 ## Post-launch releases + ASO (2026-11-06 → 11-18)
 - **1.0.2 (build 23, PR #21):** primary category Entertainment → **Games** (Board + Card), secondary
@@ -72,6 +73,9 @@ historical.
   Winnable: 罰ゲーム, 大人数ゲーム, スマホ1台ゲーム, みんなで遊べるゲーム, 爆弾ゲーム, 価値観ゲーム. Exact term
   in the app name ranks even 0-rating apps; Suito ranks long-tail via keyword-dense name/subtitle.
   Baseline: ~0 organic downloads; パーティーゲーム not in top 187, パーティーゲーム集 #15, own name #28.
+  **Re-check 2026-12-20 (1.0.5 live, 1 rating, iTunes Search API JP):** 大人数ゲーム #43, みんなで遊べるゲーム #41,
+  罰ゲーム #72, 爆弾ゲーム #79, 盛り上がるゲーム #115, ワイワイ #16; パーティーゲーム集 / パーティーゲーム / 山手線ゲーム /
+  スマホ1台ゲーム not ranked. パーティーゲーム集 fell from #15 since the 1.0.3 rename dropped 集 from the name.
 - **Gotchas:** name/subtitle/keywords/category lock on a live version, so any change = new ASC version +
   review + new build (build version must match). Mac: `npm ci` after dep changes, verify the pull landed
   before building. Downloads: grant key `FM2QG63KF9` the Sales role (ASC → Users and Access →
