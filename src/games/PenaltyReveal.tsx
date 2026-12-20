@@ -8,6 +8,7 @@ import { T, Button } from '@/components/ui';
 import { spacing, colors, font, radius } from '@/theme/theme';
 import { useAppState } from '@/state/AppState';
 import { copy, fmt } from '@/content/copy';
+import { markReveal } from '@/review/review';
 
 // The shared 罰ゲーム moment for all 8 games (A5 in design/mockups/motion-mockups.html):
 //   1. LoserBanner: navy cut, flash, the loser name(s) slam in, underline sweep, confetti.
@@ -41,6 +42,7 @@ export function PenaltyReveal({
   useEffect(() => {
     if (counted.current) return;
     counted.current = true;
+    markReveal();
     auto.forEach((n) => adjustLoss(n, 1));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

@@ -7,12 +7,13 @@ import { T } from './ui';
 import { Screen } from './Screen';
 import { useNav } from '@/navigation/Nav';
 import { copy } from '@/content/copy';
-import { recordGameSession } from '@/review/review';
+import { recordGameSession, resetReveal } from '@/review/review';
 
 // Shared frame for every game screen: glow ground, a back button, a display-face title.
 export function GameFrame({ title, children }: { title: string; children: React.ReactNode }) {
   const nav = useNav();
   const openedAt = useRef(Date.now());
+  useEffect(() => resetReveal(), []);
   // A3: grow the tapped tile's color from its rect to full screen, then fade it away.
   const [launch] = useState<Launch | null>(takeLaunch);
   const [zoomDone, setZoomDone] = useState(!launch);

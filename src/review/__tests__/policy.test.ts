@@ -8,15 +8,29 @@ test('short sessions do not count', () => {
   expect(r).toEqual({ state: s0, ask: false });
 });
 
-test('asks on 3rd played session, then waits out the cooldown', () => {
+test('a reveal counts even when the session was short', () => {
+  expect(nextReviewState(s0, 5_000, 0, true).state.sessions).toBe(1);
+});
+
+test('never asks after a session without a reveal', () => {
+  let s = s0;
+  for (let i = 0; i < 4; i++) {
+    const r = nextReviewState(s, PLAY, 1000, false);
+    expect(r.ask).toBe(false);
+    s = r.state;
+  }
+  expect(nextReviewState(s, PLAY, 1000, true).ask).toBe(true);
+});
+
+test('asks on 2nd played session with a reveal, then waits out the cooldown', () => {
   let s = s0;
   const asks: boolean[] = [];
-  for (let i = 0; i < 4; i++) {
-    const r = nextReviewState(s, PLAY, 1000);
+  for (let i = 0; i < 3; i++) {
+    const r = nextReviewState(s, PLAY, 1000, true);
     s = r.state;
     asks.push(r.ask);
   }
-  expect(asks).toEqual([false, false, true, false]);
-  expect(nextReviewState(s, PLAY, 1000 + COOLDOWN_MS - 1).ask).toBe(false);
-  expect(nextReviewState(s, PLAY, 1000 + COOLDOWN_MS).ask).toBe(true);
+  expect(asks).toEqual([false, true, false]);
+  expect(nextReviewState(s, PLAY, 1000 + COOLDOWN_MS - 1, true).ask).toBe(false);
+  expect(nextReviewState(s, PLAY, 1000 + COOLDOWN_MS, true).ask).toBe(true);
 });
